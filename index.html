@@ -7,6 +7,12 @@
   <meta name="design-style" content="haven">
   <title>iSeeU view — 公開測試與功能指南 | Public Beta Guide</title>
   <link rel="icon" type="image/png" href="assets/icon.png">
+  <meta name="description" content="iSeeU view — Windows 免安裝綠色多媒體看圖、多軌剪輯馬賽克、3D 巡航動畫與旅遊足跡工坊 | Portable Windows Media Browser & Video Studio">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="iSeeU view — 公開測試與 5 單元漫畫功能指南 | Public Beta Guide">
+  <meta property="og:description" content="免安裝、100% 本機離線！支援 30+ 影音格式、多軌剪輯與人臉馬賽克、3D 巡航動畫、AI 透明去背與空拍浮空儀表板。">
+  <meta property="og:url" content="https://wenfa43.github.io/iSeeUview/">
+  <meta property="og:image" content="https://wenfa43.github.io/iSeeUview/assets/comics/comic_tw_unit1_01.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -1066,6 +1072,59 @@
       }
     }
 
+    .floating-nav {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .floating-nav.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .floating-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: var(--rounded-full);
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 43, 46, 0.12);
+    }
+
+    .floating-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .floating-btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .floating-btn-primary:hover {
+      background-color: var(--primary-hover);
+      color: var(--on-primary);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1095,6 +1154,7 @@
           <a class="nav-link" href="#telemetry" data-i18n="navTelemetry">軌跡儀表</a>
           <a class="nav-link" href="#comics" data-i18n="navComics">漫畫導覽</a>
           <a class="nav-link" href="#feedback" data-i18n="navFeedback">問題回報</a>
+          <a class="nav-link" href="https://github.com/wenfa43/iSeeUview/releases/latest" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;" data-i18n="navDownload">下載測試版</a>
         </nav>
 
         <div class="lang-switch" role="group" aria-label="Language switcher">
@@ -1118,7 +1178,7 @@
             iSeeU view 是專為日常影像管理打造的多媒體看圖與整理工坊。免繁瑣安裝、不將私人檔案上傳雲端，從秒開上萬張相片與 1080p 60fps 影片預覽，到多軌剪輯馬賽克、旅遊地圖足跡與空拍儀表板，都在同一個流暢介面裡完成。
           </p>
           <div class="hero-actions">
-            <a href="https://github.com/wenfa43/iSeeUview/releases" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="heroCtaDownload">下載免費測試版 (GitHub)</a>
+            <a href="https://github.com/wenfa43/iSeeUview/releases/latest" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="heroCtaDownload">下載免費測試版 (GitHub)</a>
             <a href="#browse" class="btn" data-i18n="heroCtaPrimary">探索功能規格</a>
             <a href="#comics" class="btn" data-i18n="heroCtaComic">觀看 5 單元漫畫導覽</a>
             <a href="#feedback" class="btn" data-i18n="heroCtaBeta">測試問題回報</a>
@@ -1665,6 +1725,21 @@
       </div>
     </section>
 
+    <section class="section" style="padding-top: var(--space-lg); margin-top: var(--space-xl);">
+      <div class="panel-tinted" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-md);">
+        <div>
+          <h3 class="subhead" style="margin:0;" data-i18n="ctaBarTitle">準備體驗 iSeeU view 免安裝綠色版？</h3>
+          <p class="prose" style="margin-top:4px; font-size:0.92rem;" data-i18n="ctaBarDesc">前往 GitHub Releases 下載最新 ZIP 壓縮檔，解壓縮雙擊 iSeeU_view.exe 即可免費試用。</p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+          <a href="https://github.com/wenfa43/iSeeUview/releases/latest" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-i18n="btnDownloadLatest">前往下載最新綠色版 (ZIP)</a>
+          <a href="https://github.com/wenfa43/iSeeUview" target="_blank" rel="noopener" class="btn btn-sm" data-i18n="btnBackGithub">返回 GitHub 專案頁</a>
+          <button type="button" class="btn btn-sm" onclick="goBackOrTop()" data-i18n="btnGoBack">← 回上一頁</button>
+          <button type="button" class="btn btn-sm" onclick="window.scrollTo({top:0, behavior:'smooth'})" data-i18n="btnBackTop">↑ 回到頂部</button>
+        </div>
+      </div>
+    </section>
+
     <footer class="site-footer">
       <div>
         <strong style="font-weight:600;">iSeeU view</strong> · <span data-i18n="footerTag">公開測試與產品指南 (v1.0.0-beta.1)</span> ·
@@ -1688,6 +1763,15 @@
         navTelemetry: `軌跡儀表`,
         navComics: `漫畫導覽`,
         navFeedback: `問題回報`,
+        navDownload: `下載測試版`,
+        ctaBarTitle: `準備體驗 iSeeU view 免安裝綠色版？`,
+        ctaBarDesc: `前往 GitHub Releases 下載最新 ZIP 壓縮檔，解壓縮雙擊 iSeeU_view.exe 即可免費試用。`,
+        btnDownloadLatest: `前往下載最新綠色版 (ZIP)`,
+        btnBackGithub: `返回 GitHub 專案頁`,
+        btnGoBack: `← 回上一頁`,
+        btnBackTop: `↑ 回到頂部`,
+        floatDownload: `↓ 下載測試版`,
+        floatTop: `↑ 回頂部`,
         heroKicker: `Windows 免安裝綠色體驗 · 本機離線運行`,
         heroTitleHtml: `一個輕巧視窗，<strong>看懂你所有的照片、影片與生活軌跡</strong>`,
         heroLede: `iSeeU view 是專為日常影像管理打造的多媒體看圖與整理工坊。免繁瑣安裝、不將私人檔案上傳雲端，從秒開上萬張相片與 1080p 60fps 影片預覽，到多軌剪輯馬賽克、旅遊地圖足跡與空拍儀表板，都在同一個流暢介面裡完成。`,
@@ -1832,6 +1916,15 @@
         navTelemetry: `Telemetry HUD`,
         navComics: `Comic Guide`,
         navFeedback: `Feedback`,
+        navDownload: `Download Beta`,
+        ctaBarTitle: `Ready to try iSeeU view Portable?`,
+        ctaBarDesc: `Download the latest ZIP from GitHub Releases, unzip anywhere, and double-click iSeeU_view.exe—no installer required.`,
+        btnDownloadLatest: `Download Latest ZIP (GitHub)`,
+        btnBackGithub: `Back to GitHub Repo`,
+        btnGoBack: `← Go Back`,
+        btnBackTop: `↑ Back to Top`,
+        floatDownload: `↓ Download`,
+        floatTop: `↑ Top`,
         heroKicker: `Portable Windows Experience · 100% Offline & Local`,
         heroTitleHtml: `One calm window for <strong>every photo, video, and travel memory</strong>`,
         heroLede: `iSeeU view is an all-in-one desktop media browser and creative workshop built for everyday users. Enjoy instant folder browsing and smooth 1080p 60fps video playback without heavy setup, plus multi-track editing with object-tracking mosaic, travel footprint maps, and drone telemetry overlays—all offline on your own PC.`,
@@ -2650,12 +2743,32 @@
       copyTextToClipboard(text, 'template-copy-status', 'copiedTemplate');
     }
 
+    function goBackOrTop() {
+      if (window.history.length > 1 && document.referrer) {
+        window.history.back();
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function updateFloatingNav() {
+      const nav = document.getElementById('floating-nav');
+      if (!nav) return;
+      nav.classList.toggle('visible', window.scrollY > 360);
+    }
+
     document.addEventListener('DOMContentLoaded', function() {
       setLanguage('tw');
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
       }
+      window.addEventListener('scroll', updateFloatingNav, { passive: true });
+      updateFloatingNav();
     });
   </script>
+  <div class="floating-nav" id="floating-nav" aria-label="Quick navigation">
+    <a class="floating-btn floating-btn-primary" href="https://github.com/wenfa43/iSeeUview/releases/latest" target="_blank" rel="noopener" data-i18n="floatDownload">↓ 下載測試版</a>
+    <button type="button" class="floating-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" data-i18n="floatTop">↑ 回頂部</button>
+  </div>
 </body>
 </html>
