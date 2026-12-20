@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>iSeeU view — 公開測試與功能指南 | Public Beta Guide</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Haven-inspired soft low-contrast palette (no pure white or pure black) */
+      --background: #eef1ef;
+      --surface-container-low: #f7f9f8;
+      --surface-container: #e2ebe2;
+      --surface-container-high: #d7e0da;
+      --surface-muted: #e6eae7;
+
+      /* Ink */
+      --on-surface: #252b2e;
+      --on-surface-variant: #556065;
+
+      /* Rules */
+      --outline: #c5ceca;
+      --outline-variant: #d9e0dc;
+
+      /* Accents */
+      --primary: #3b5b70;
+      --primary-hover: #2f4b5d;
+      --on-primary: #f7f9f8;
+      --primary-container: #dfe8ee;
+      --on-primary-container: #263e4f;
+      --secondary: #48674d;
+      --tertiary: #5f7c63;
+      --error: #a64137;
+      --on-error: #f7f9f8;
+
+      /* Semantic */
+      --positive: #3e6b52;
+      --warning: #9b6a32;
+      --focus: #3b5b70;
+
+      /* Data & Map tokens */
+      --data-1: #3b5b70;
+      --data-2: #5f7c63;
+      --data-3: #a66c4c;
+      --data-4: #877867;
+      --data-context: #c2cac6;
+      --map-water: #dde6e8;
+      --map-land: #e6ece7;
+      --map-land-stroke: #b9c5bd;
+      --hud-backdrop: rgba(37, 43, 46, 0.78);
+      --hud-card: rgba(247, 249, 248, 0.9);
+      --mosaic-tile-a: rgba(59, 91, 112, 0.42);
+      --mosaic-tile-b: rgba(95, 124, 99, 0.36);
+
+      /* Typography */
+      --font-headline: 'Noto Sans TC', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans TC', 'Hanken Grotesk', sans-serif;
+      --font-label: 'Noto Sans TC', 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans TC', monospace;
+
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* GitHub Pages inspired quiet masthead */
+    header {
+      position: static !important;
+      background-color: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+    }
+
+    .tag-sage {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+
+    .tag-slate {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+
+    .nav-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--background);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      min-height: 40px;
+      padding: 0 var(--space-md);
+      border: 0;
+      border-radius: calc(var(--rounded) - 2px);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .lang-btn:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container-high);
+    }
+
+    .lang-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Layout container */
+    .page-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+
+    .page-shell * { min-width: 0; }
+
+    /* Haven Typography & Treatments */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .headline strong {
+      font-weight: 600;
+    }
+
+    .display-title {
+      font-size: var(--display-size);
+      max-width: 24ch;
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--on-surface-variant);
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    .lede {
+      font-size: 1.0625rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-md) 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Hairline panels */
+    .panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    .panel-tinted {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    /* Hairline section divide */
+    .section {
+      padding-top: var(--space-xl);
+    }
+
+    .section + .section {
+      border-top: var(--hairline);
+      padding-top: var(--space-2xl);
+      margin-top: var(--space-2xl);
+    }
+
+    /* Hero section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section 1: Format Explorer */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0 var(--space-md);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    .filter-pill.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .format-table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+
+    table.format-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .format-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--hairline);
+      white-space: nowrap;
+    }
+
+    .format-table td {
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      font-size: 0.9375rem;
+    }
+
+    .format-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .format-table tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .format-table tbody tr:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .ext-list {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--primary);
+      line-height: 1.7;
+    }
+
+    .batch-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .mini-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .mini-card-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .mini-card-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 2: Media Studio & Interactive Mosaic Simulator */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .feature-bullets {
+      list-style: none;
+      margin: var(--space-md) 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .feature-bullets li {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+    }
+
+    .bullet-icon {
+      color: var(--secondary);
+      margin-top: 3px;
+      display: inline-flex;
+    }
+
+    .simulator-stage {
+      background-color: var(--surface-muted);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+
+    .sim-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .timeline-bar {
+      display: grid;
+      gap: var(--space-xs);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .track-lanes {
+      display: grid;
+      gap: 4px;
+      margin-top: var(--space-xs);
+    }
+
+    .track-lane {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    .lane-bar {
+      height: 16px;
+      border-radius: 3px;
+      background-color: var(--surface-container-high);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lane-clip {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background-color: var(--primary-container);
+      border-right: 2px solid var(--surface-container-low);
+    }
+
+    .lane-mask {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background-color: var(--surface-container);
+      border: 1px solid var(--secondary);
+      border-radius: 3px;
+    }
+
+    .playhead-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--error);
+      pointer-events: none;
+    }
+
+    /* Product screenshot gallery with graceful UI fallback */
+    .media-frame {
+      position: relative;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+
+    .media-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .media-fallback {
+      display: none;
+      padding: var(--space-md);
+    }
+
+    .media-frame.is-fallback img {
+      display: none;
+    }
+
+    .media-frame.is-fallback .media-fallback {
+      display: block;
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    /* Section 3: Interactive Vector Travel Map */
+    .map-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .map-canvas-box {
+      background-color: var(--map-water);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      min-height: 320px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-stops-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .stop-chip {
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .stop-chip.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .stop-chip.is-dimmed {
+      opacity: 0.42;
+    }
+
+    /* Section 4: Utility Tools Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .tool-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Section 5: Telemetry HUD preview */
+    .hud-preview-box {
+      position: relative;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--hairline);
+      background-color: var(--surface-muted);
+      min-height: 280px;
+    }
+
+    .hud-overlay-layer {
+      position: absolute;
+      inset: 0;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hud-cards-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hud-widget {
+      background-color: var(--hud-card);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.82rem;
+      color: var(--on-surface);
+    }
+
+    .hud-raw-strip {
+      background-color: var(--hud-backdrop);
+      color: var(--on-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Section 6: 5-Unit Comic Guide Carousel */
+    .comic-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .comic-unit-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .comic-unit-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 56px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: var(--hairline);
+      background-color: var(--surface-container-low);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .comic-unit-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .comic-unit-btn.active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .unit-num {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: var(--hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .comic-unit-btn.active .unit-num {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .comic-viewer-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .comic-stage {
+      max-width: 448px;
+      margin: 0 auto;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .comic-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 448 / 600;
+      object-fit: contain;
+    }
+
+    .comic-svg-fallback {
+      display: none;
+      width: 100%;
+      aspect-ratio: 448 / 600;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .comic-stage.is-fallback img {
+      display: none;
+    }
+
+    .comic-stage.is-fallback .comic-svg-fallback {
+      display: flex;
+    }
+
+    .comic-panels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      flex: 1;
+    }
+
+    .comic-cell {
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .comic-bubble {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+
+    .comic-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Section 7 & 8: Feedback & License */
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      margin-top: var(--space-lg);
+      align-items: start;
+    }
+
+    .template-box {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      white-space: pre-line;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+
+    .inline-status {
+      font-size: var(--label-size);
+      color: var(--positive);
+      font-weight: 500;
+      min-height: 1.25em;
+      margin-top: var(--space-xs);
+    }
+
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .site-footer {
+      border-top: var(--hairline);
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .split-layout,
+      .comic-shell,
+      .feedback-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .track-lane {
+        grid-template-columns: 72px minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark">
+          <img src="assets/icon_webp.webp" alt="iSeeU view logo" onerror="this.onerror=null;this.src='assets/icon.png';">
+        </span>
+        <span class="brand-title">iSeeU view</span>
+        <span class="tag-sage" data-i18n="badgeBeta">公開測試版</span>
+      </div>
+
+      <div class="nav-cluster">
+        <nav class="nav-links" aria-label="Page navigation">
+          <a class="nav-link" href="#browse" data-i18n="navBrowse">瀏覽與管理</a>
+          <a class="nav-link" href="#studio" data-i18n="navStudio">剪輯工坊</a>
+          <a class="nav-link" href="#map" data-i18n="navMap">地圖足跡</a>
+          <a class="nav-link" href="#tools" data-i18n="navTools">實用工具</a>
+          <a class="nav-link" href="#telemetry" data-i18n="navTelemetry">軌跡儀表</a>
+          <a class="nav-link" href="#comics" data-i18n="navComics">漫畫導覽</a>
+          <a class="nav-link" href="#feedback" data-i18n="navFeedback">問題回報</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" id="btn-lang-tw" class="lang-btn active" onclick="setLanguage('tw')">繁體中文</button>
+          <button type="button" id="btn-lang-en" class="lang-btn" onclick="setLanguage('en')">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Hero -->
+    <section class="section" style="padding-top: var(--space-md);">
+      <div class="hero-grid">
+        <div>
+          <span class="tag-slate" data-i18n="heroKicker">Windows 免安裝綠色體驗 · 本機離線運行</span>
+          <h1 class="headline display-title" style="margin-top: var(--space-md);" id="hero-title">
+            一個輕巧視窗，<strong>看懂你所有的照片、影片與生活軌跡</strong>
+          </h1>
+          <p class="lede" data-i18n="heroLede">
+            iSeeU view 是專為日常影像管理打造的多媒體看圖與整理工坊。免繁瑣安裝、不將私人檔案上傳雲端，從秒開上萬張相片與 1080p 60fps 影片預覽，到多軌剪輯馬賽克、旅遊地圖足跡與空拍儀表板，都在同一個流暢介面裡完成。
+          </p>
+          <div class="hero-actions">
+            <a href="https://github.com/wenfa43/iSeeUview/releases" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="heroCtaDownload">下載免費測試版 (GitHub)</a>
+            <a href="#browse" class="btn" data-i18n="heroCtaPrimary">探索功能規格</a>
+            <a href="#comics" class="btn" data-i18n="heroCtaComic">觀看 5 單元漫畫導覽</a>
+            <a href="#feedback" class="btn" data-i18n="heroCtaBeta">測試問題回報</a>
+          </div>
+          <p class="caption-sage" data-i18n="heroNote">公開測試進行中 (v1.0.0-beta.1)：支援 8 國介面語系即時切換（繁中／簡中／英／日／韓／德／西／法），歡迎日常使用者與測試夥伴提供回饋。</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <div class="label" data-i18n="kpi1Label">支援常見格式</div>
+            <div class="kpi-value">30+</div>
+            <div class="caption-sage" data-i18n="kpi1Cap">相片、相機原檔、影片、音訊與 PDF</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="label" data-i18n="kpi2Label">建議流暢規格</div>
+            <div class="kpi-value">1080p 60fps</div>
+            <div class="caption-sage" data-i18n="kpi2Cap">兼顧預覽順暢與檔案瘦身</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="label" data-i18n="kpi3Label">整合專用工坊</div>
+            <div class="kpi-value">4</div>
+            <div class="caption-sage" data-i18n="kpi3Cap">剪輯、地圖、批次處理與檔案修復</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="label" data-i18n="kpi4Label">資料隱私處理</div>
+            <div class="kpi-value">100%</div>
+            <div class="caption-sage" data-i18n="kpi4Cap">全程本機離線，不擅自覆寫原檔</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Powerful Media Browsing & Organization -->
+    <section id="browse" class="section">
+      <div class="label" data-i18n="sec1Kicker">01 · 核心看圖與檔案瀏覽</div>
+      <h2 class="headline section-title" id="sec1-title">
+        極速開圖與影片預覽，<strong>不必再為不同格式切換好幾個軟體</strong>
+      </h2>
+      <p class="prose" data-i18n="sec1Desc">
+        開啟資料夾即可一覽縮圖牆與大圖預覽。不論是手機拍的 HEIC 照片、單眼相機原始檔、高畫質錄影、現場錄音，還是合約與旅行 PDF 文件，點選就能直接查看。
+      </p>
+
+      <div class="filter-row" role="group" aria-label="Format category filter">
+        <button type="button" class="filter-pill active" id="fmt-all" onclick="filterFormats('all')" data-i18n="fmtAll">全部可預覽格式</button>
+        <button type="button" class="filter-pill" id="fmt-photo" onclick="filterFormats('photo')" data-i18n="fmtPhoto">靜態相片與原檔</button>
+        <button type="button" class="filter-pill" id="fmt-media" onclick="filterFormats('media')" data-i18n="fmtMedia">動態影片與音訊</button>
+        <button type="button" class="filter-pill" id="fmt-doc" onclick="filterFormats('doc')" data-i18n="fmtDoc">文件與文字紀錄</button>
+      </div>
+
+      <div class="format-table-wrap">
+        <table class="format-table">
+          <thead>
+            <tr>
+              <th data-i18n="tblCat">檔案類別</th>
+              <th data-i18n="tblExt">支援副檔名</th>
+              <th data-i18n="tblCapability">預覽與日常整理功能</th>
+            </tr>
+          </thead>
+          <tbody id="format-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="batch-strip">
+        <div class="mini-card">
+          <h3 class="mini-card-title" data-i18n="batch1Title">無損旋轉與基礎編修</h3>
+          <p class="mini-card-desc" data-i18n="batch1Desc">隨手裁切比例、修正直橫方向並即時放大檢視細節，保留原始清晰度。</p>
+        </div>
+        <div class="mini-card">
+          <h3 class="mini-card-title" data-i18n="batch2Title">批次更名與格式轉換</h3>
+          <p class="mini-card-desc" data-i18n="batch2Desc">一次選取多張照片統一重新編號命名，或整批調整尺寸與存成常見格式。</p>
+        </div>
+        <div class="mini-card">
+          <h3 class="mini-card-title" data-i18n="batch3Title">拍攝時間批次校對</h3>
+          <p class="mini-card-desc" data-i18n="batch3Desc">出國忘記調相機時區、或掃描老照片缺日期，可整批前後微調拍攝時間。</p>
+        </div>
+        <div class="mini-card">
+          <h3 class="mini-card-title" data-i18n="batch4Title">一鍵清除隱私資訊</h3>
+          <p class="mini-card-desc" data-i18n="batch4Desc">分享照片前快速抹除拍攝地點座標與相機資訊，保護住家與個人隱私。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Media Studio (Multi-track & Dynamic Mosaic) -->
+    <section id="studio" class="section">
+      <div class="label" data-i18n="sec2Kicker">02 · 影音剪輯工坊 (Media Studio)</div>
+      <h2 class="headline section-title" id="sec2-title">
+        多軌剪輯與<strong>框選追蹤馬賽克</strong>，日常影片剪接剛剛好
+      </h2>
+      <p class="prose" data-i18n="sec2Desc">
+        不需要學會複雜的專業剪片軟體，在工坊裡就能完成多軌時間軸編排。針對街拍與行車錄影最頭痛的隱私問題，只要框選畫面中的路人臉孔或車牌，遮罩就會自動跟著目標移動。
+      </p>
+
+      <div class="split-layout">
+        <div class="panel">
+          <div class="label" data-i18n="studioListLabel">多軌編輯與規格轉檔重點</div>
+          <ul class="feature-bullets">
+            <li>
+              <span class="bullet-icon" aria-hidden="true"><i data-lucide="layers" style="width:16px;height:16px;"></i></span>
+              <span data-i18n="studioB1">獨立視窗多軌剪輯：支援影片主軌（A/B 無縫預載換段）、獨立 .srt 字幕軌、背景配樂、GIF 動態浮水印與子母畫面疊加。</span>
+            </li>
+            <li>
+              <span class="bullet-icon" aria-hidden="true"><i data-lucide="shield-check" style="width:16px;height:16px;"></i></span>
+              <span data-i18n="studioB2">智慧人臉保護＋通用機敏物追蹤：一鍵自動偵測人臉並支援「鎖定主角、其餘路人自動打碼」，亦可手動框選車牌、螢幕或證件自動追蹤與接續追蹤；提供像素馬賽克、高斯模糊與毛玻璃霧化。</span>
+            </li>
+            <li>
+              <span class="bullet-icon" aria-hidden="true"><i data-lucide="scissors" style="width:16px;height:16px;"></i></span>
+              <span data-i18n="studioB3">跨片段遮罩不失效：遮罩設定在獨立的時間軌道上，就算把影片剪開成多段，路人馬賽克依然連貫不斷裂。</span>
+            </li>
+            <li>
+              <span class="bullet-icon" aria-hidden="true"><i data-lucide="sliders-horizontal" style="width:16px;height:16px;"></i></span>
+              <span data-i18n="studioB4">格式轉檔與尺寸瘦身：將 .mts、.avi、.mov 轉為通用 .mp4，提供原尺寸 / 1080p / 720p 與 30 fps / 60 fps 選項，並可快速修剪起訖點或擷取高畫質影格存成照片。</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Interactive Mosaic Tracking & Timeline Simulator -->
+        <div class="panel">
+          <div class="label" style="margin-bottom: var(--space-sm);" data-i18n="simTitle">互動模擬：框選追蹤馬賽克與跨片段時間軸</div>
+          <div class="simulator-stage" id="mosaic-stage">
+            <svg viewBox="0 0 640 360" width="100%" height="100%" aria-hidden="true">
+              <rect x="0" y="0" width="640" height="360" fill="var(--map-water)" />
+              <rect x="0" y="220" width="640" height="140" fill="var(--surface-container-high)" />
+              <path d="M 0 220 L 640 220" stroke="var(--outline)" stroke-width="2" />
+              <path d="M 40 160 L 140 90 L 240 160 Z" fill="var(--data-2)" opacity="0.28" />
+              <path d="M 190 160 L 310 75 L 440 160 Z" fill="var(--data-1)" opacity="0.22" />
+              <rect x="470" y="95" width="120" height="125" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" />
+
+              <!-- Moving Passerby (Person) -->
+              <g id="sim-person" transform="translate(110, 145)">
+                <circle cx="24" cy="22" r="16" fill="var(--data-3)" />
+                <rect x="6" y="42" width="36" height="62" rx="10" fill="var(--primary)" />
+                <!-- Dynamic Tracking Mask over face -->
+                <g id="sim-mask-face">
+                  <rect id="sim-mask-face-box" x="4" y="2" width="40" height="40" rx="6" fill="var(--mosaic-tile-a)" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 3" />
+                  <g id="sim-pixel-grid-face" opacity="0.9">
+                    <rect x="8" y="6" width="10" height="10" fill="var(--primary)" opacity="0.45" />
+                    <rect x="18" y="6" width="10" height="10" fill="var(--secondary)" opacity="0.35" />
+                    <rect x="28" y="6" width="10" height="10" fill="var(--primary)" opacity="0.55" />
+                    <rect x="8" y="16" width="10" height="10" fill="var(--secondary)" opacity="0.5" />
+                    <rect x="18" y="16" width="10" height="10" fill="var(--primary)" opacity="0.35" />
+                    <rect x="28" y="16" width="10" height="10" fill="var(--secondary)" opacity="0.45" />
+                    <rect x="8" y="26" width="10" height="10" fill="var(--primary)" opacity="0.4" />
+                    <rect x="18" y="26" width="10" height="10" fill="var(--secondary)" opacity="0.55" />
+                    <rect x="28" y="26" width="10" height="10" fill="var(--primary)" opacity="0.45" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- Moving Car + License Plate -->
+              <g id="sim-car" transform="translate(360, 200)">
+                <rect x="0" y="18" width="160" height="46" rx="10" fill="var(--on-surface-variant)" />
+                <rect x="24" y="0" width="96" height="24" rx="6" fill="var(--outline)" />
+                <circle cx="34" cy="64" r="14" fill="var(--on-surface)" />
+                <circle cx="126" cy="64" r="14" fill="var(--on-surface)" />
+                <rect id="sim-mask-plate-box" x="52" y="42" width="56" height="18" rx="4" fill="var(--mosaic-tile-b)" stroke="var(--secondary)" stroke-width="2" />
+              </g>
+
+              <text x="18" y="28" fill="var(--on-surface)" font-size="13" font-family="var(--font-mono)" id="sim-time-readout">04.2s / 12.0s</text>
+            </svg>
+          </div>
+
+          <div class="sim-controls-row">
+            <div class="control-group">
+              <span class="label" data-i18n="simStyleLabel">遮罩樣式</span>
+              <div style="display:flex; gap: var(--space-xs); flex-wrap:wrap;">
+                <button type="button" class="filter-pill active" id="mask-pixel" onclick="setMaskStyle('pixel')" data-i18n="maskPixel">像素馬賽克</button>
+                <button type="button" class="filter-pill" id="mask-blur" onclick="setMaskStyle('blur')" data-i18n="maskBlur">高斯模糊</button>
+                <button type="button" class="filter-pill" id="mask-frost" onclick="setMaskStyle('frost')" data-i18n="maskFrost">毛玻璃霧化</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <span class="label" data-i18n="simShapeLabel">遮罩形狀</span>
+              <div style="display:flex; gap: var(--space-xs);">
+                <button type="button" class="filter-pill active" id="shape-round" onclick="setMaskShape('round')" data-i18n="shapeRound">圓角矩形</button>
+                <button type="button" class="filter-pill" id="shape-rect" onclick="setMaskShape('rect')" data-i18n="shapeRect">矩形</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-bar">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <label for="sim-scrub" class="label" data-i18n="simScrubLabel">拖動預覽時間軸（影片在 6.0 秒處剪開成兩段，遮罩軌依然連續）</label>
+              <span class="label" id="sim-clip-badge">片段 A</span>
+            </div>
+            <input type="range" id="sim-scrub" class="range-input" min="0" max="100" value="35" oninput="updateStudioSim(this.value)">
+            <div class="track-lanes" style="position:relative;">
+              <div class="track-lane">
+                <span data-i18n="laneMask">馬賽克軌</span>
+                <div class="lane-bar"><div class="lane-mask" style="left:8%; right:10%;"></div></div>
+              </div>
+              <div class="track-lane">
+                <span data-i18n="laneVideo">影片主軌</span>
+                <div class="lane-bar">
+                  <div class="lane-clip" style="left:0%; width:49.5%;"></div>
+                  <div class="lane-clip" style="left:50.5%; width:49.5%;"></div>
+                </div>
+              </div>
+              <div class="track-lane">
+                <span data-i18n="laneSub">字幕 / 浮水印</span>
+                <div class="lane-bar"><div class="lane-clip" style="left:12%; width:70%; opacity:0.7;"></div></div>
+              </div>
+              <div class="track-lane">
+                <span data-i18n="laneMusic">配樂 / 子母</span>
+                <div class="lane-bar"><div class="lane-clip" style="left:0%; width:100%; opacity:0.55;"></div></div>
+              </div>
+              <div class="playhead-line" id="sim-playhead" style="left: calc(100px + 35% * 0.72);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Screenshots Grid -->
+      <div class="screenshot-grid">
+        <figure class="panel" style="margin:0;">
+          <div class="media-frame" id="frame-studio-img">
+            <img src="iSeeUview_Media_Studio_01.png" alt="iSeeU view Media Studio interface" onerror="markImageFallback('frame-studio-img')">
+            <div class="media-fallback">
+              <div class="label" style="margin-bottom: var(--space-sm);">iSeeUview_Media_Studio_01.png</div>
+              <svg viewBox="0 0 800 420" width="100%" height="auto" aria-hidden="true">
+                <rect width="800" height="420" rx="8" fill="var(--background)" stroke="var(--outline-variant)" />
+                <rect x="20" y="20" width="500" height="230" rx="6" fill="var(--surface-muted)" stroke="var(--outline)" />
+                <rect x="536" y="20" width="244" height="230" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" />
+                <rect x="20" y="266" width="760" height="134" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" />
+                <rect x="36" y="284" width="728" height="24" rx="4" fill="var(--surface-container)" />
+                <rect x="36" y="318" width="460" height="24" rx="4" fill="var(--primary-container)" />
+                <rect x="504" y="318" width="260" height="24" rx="4" fill="var(--primary-container)" />
+                <rect x="36" y="352" width="600" height="24" rx="4" fill="var(--surface-container-high)" />
+                <rect x="210" y="88" width="90" height="72" rx="6" fill="var(--mosaic-tile-a)" stroke="var(--primary)" stroke-width="2" />
+              </svg>
+            </div>
+          </div>
+          <figcaption class="caption-sage" data-i18n="capStudioImg">影音剪輯工坊實景：多軌時間軸搭配預覽畫面即時疊加字幕、子母畫面與追蹤遮罩。</figcaption>
+        </figure>
+
+        <figure class="panel" style="margin:0;">
+          <div class="media-frame" id="frame-trim-img">
+            <img src="iSeeUview_trim_video.png" alt="iSeeU view video trim and resize" onerror="markImageFallback('frame-trim-img')">
+            <div class="media-fallback">
+              <div class="label" style="margin-bottom: var(--space-sm);">iSeeUview_trim_video.png</div>
+              <svg viewBox="0 0 707 420" width="100%" height="auto" aria-hidden="true">
+                <rect width="707" height="420" rx="8" fill="var(--background)" stroke="var(--outline-variant)" />
+                <rect x="24" y="24" width="659" height="240" rx="6" fill="var(--surface-muted)" stroke="var(--outline)" />
+                <rect x="24" y="282" width="659" height="44" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" />
+                <rect x="130" y="292" width="380" height="24" rx="4" fill="var(--primary-container)" stroke="var(--primary)" />
+                <rect x="24" y="342" width="200" height="50" rx="6" fill="var(--surface-container)" />
+                <rect x="240" y="342" width="200" height="50" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" />
+                <rect x="456" y="342" width="227" height="50" rx="6" fill="var(--primary)" />
+              </svg>
+            </div>
+          </div>
+          <figcaption class="caption-sage" data-i18n="capTrimImg">快速修剪與轉檔瘦身：可指定起訖片段、1080p / 720p 與 30 / 60 fps 匯出規格。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 3: Map & Travel Footprint -->
+    <section id="map" class="section">
+      <div class="label" data-i18n="sec3Kicker">03 · 地圖與旅遊足跡工坊</div>
+      <h2 class="headline section-title" id="sec3-title">
+        依拍攝時間串起景點，<strong>把散落各地的照片變成旅行路線</strong>
+      </h2>
+      <p class="prose" data-i18n="sec3Desc">
+        進入地圖模式後，可勾選「包含子資料夾」把帶有座標的照片與影片直接顯示在地圖上。開啟「旅行足跡模式」依拍攝時間畫出路線並自由調整播放速度（0.1s–10s）；更能透過「3D 巡航動畫」匯入 .gpx / .kml / 空拍 .srt 軌跡搭配 GPS 照片路標，自訂橫直式 16:9 / 9:16、衛星／地形圖層與配樂，一鍵產出高畫質 3D 飛越旅遊短片。
+      </p>
+
+      <div class="map-card">
+        <div class="map-toolbar">
+          <div>
+            <div class="subhead" style="margin-bottom:0;" data-i18n="mapSimHeading">旅行足跡互動體驗</div>
+            <div class="label" id="map-range-label">顯示範圍：第 1 天 至 第 3 天（共 5 個拍攝地點）</div>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="toggle-trail" checked onchange="renderTravelMap()">
+            <span data-i18n="mapToggleTrail">啟用旅行足跡連線</span>
+          </label>
+        </div>
+
+        <div class="map-canvas-box">
+          <svg id="travel-map-svg" viewBox="0 0 800 340" width="100%" height="320" aria-label="Interactive travel footprint vector map">
+            <!-- Stylized simplified vector landmass -->
+            <path d="M 150 40 C 210 25, 310 28, 370 55 C 430 85, 520 75, 610 110 C 675 135, 700 205, 665 265 C 625 315, 520 320, 420 295 C 330 272, 260 305, 185 280 C 125 258, 95 190, 115 120 Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width="2" />
+            <path d="M 220 90 Q 340 130 430 105 T 590 165" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 5" />
+            <g id="map-route-layer"></g>
+            <g id="map-pins-layer"></g>
+          </svg>
+        </div>
+
+        <div style="margin-top: var(--space-md);">
+          <label for="map-day-slider" class="label" data-i18n="mapSliderLabel">時間進度滑桿（左右滑動篩選旅遊階段）</label>
+          <input type="range" id="map-day-slider" class="range-input" min="1" max="5" value="5" oninput="renderTravelMap()">
+        </div>
+
+        <div class="map-stops-strip" id="map-stops-strip"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: Practical Utility Tools -->
+    <section id="tools" class="section">
+      <div class="label" data-i18n="sec4Kicker">04 · 日常實用小工具</div>
+      <h2 class="headline section-title" id="sec4-title">
+        日常整理一定會用到的<strong>六項高頻工具，隨開即用</strong>
+      </h2>
+      <p class="prose" data-i18n="sec4Desc">
+        從快速去背製作簡報素材、檔案破圖與壞軌搶救，到開啟加密 PDF 文件或交給其他習慣的修圖軟體處理，都不必再上網找來路不明的網頁工具。
+      </p>
+
+      <div class="card-grid">
+        <article class="panel">
+          <div class="tool-icon-badge" aria-hidden="true"><i data-lucide="eraser" style="width:18px;height:18px;"></i></div>
+          <h3 class="subhead" data-i18n="tool1Title">智慧透明去背（相片＋動圖）</h3>
+          <p class="prose" data-i18n="tool1Desc">離線一鍵保留照片主體輸出透明 PNG，亦支援將短影片去背匯出成透明動態 GIF（輕量模型首次使用才按需下載，不佔初始體積）。</p>
+        </article>
+
+        <article class="panel">
+          <div class="tool-icon-badge" aria-hidden="true"><i data-lucide="combine" style="width:18px;height:18px;"></i></div>
+          <h3 class="subhead" data-i18n="tool2Title">極速合併</h3>
+          <p class="prose" data-i18n="tool2Desc">將兩段或多段同規格的影片快速接合成一段完整 .mp4，不需重新漫長等待即可完成整段輸出。</p>
+        </article>
+
+        <article class="panel">
+          <div class="tool-icon-badge" aria-hidden="true"><i data-lucide="film" style="width:18px;height:18px;"></i></div>
+          <h3 class="subhead" data-i18n="tool3Title">精華片段轉 GIF</h3>
+          <p class="prose" data-i18n="tool3Desc">在影片中選定 3 至 5 秒精彩畫面直接轉存為動態 .gif 或 .webp，檔案輕巧，在聊天軟體中即時就能播放。</p>
+        </article>
+
+        <article class="panel">
+          <div class="tool-icon-badge" aria-hidden="true"><i data-lucide="wrench" style="width:18px;height:18px;"></i></div>
+          <h3 class="subhead" data-i18n="tool4Title">損壞檔案檢測與修復</h3>
+          <p class="prose" data-i18n="tool4Desc">自動掃描無法顯示的半截破圖或播到一半會卡住的影片，盡力搶救可用畫面與播放時間索引，並一律另存新檔保護原檔。</p>
+        </article>
+
+        <article class="panel">
+          <div class="tool-icon-badge" aria-hidden="true"><i data-lucide="lock-open" style="width:18px;height:18px;"></i></div>
+          <h3 class="subhead" data-i18n="tool5Title">密碼保護 PDF 開啟</h3>
+          <p class="prose" data-i18n="tool5Desc">瀏覽設有密碼的電子帳單、合約或加密作品集 .pdf 時，直接輸入密碼就能安全開啟並順暢翻頁。</p>
+        </article>
+
+        <article class="panel">
+          <div class="tool-icon-badge" aria-hidden="true"><i data-lucide="external-link" style="width:18px;height:18px;"></i></div>
+          <h3 class="subhead" data-i18n="tool6Title">外部程式開啟</h3>
+          <p class="prose" data-i18n="tool6Desc">預覽到需要精細修圖或進一步後製的檔案時，一鍵直接交由電腦裡已安裝的其他慣用軟體接手開啟。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: Sports & Drone Telemetry Dashboard -->
+    <section id="telemetry" class="section">
+      <div class="label" data-i18n="sec5Kicker">05 · 運動與空拍軌跡儀表板</div>
+      <h2 class="headline section-title" id="sec5-title">
+        飛行與騎乘數據變身<strong>浮空動態儀表板，還可合併錄音匯出</strong>
+      </h2>
+      <p class="prose" data-i18n="sec5Desc">
+        播放空拍機或運動攝影機影片時，只要同資料夾內有同名 .srt 或 .gpx 紀錄檔，畫面就能同步顯示時速、海拔高度、爬升率與拍攝數值；在剪輯工坊裡更可套用多種儀表版型、自由拖曳擺放元件與縮放尺寸，並勾選合併同名 .m4a 現場錄音一起匯出為全新 .mp4。
+      </p>
+
+      <div class="split-layout">
+        <div class="panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <span class="label" data-i18n="hudModeLabel">預覽顯示模式切換</span>
+            <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+              <button type="button" class="filter-pill active" id="hud-dash" onclick="setHudMode('dashboard')" data-i18n="hudBtnDash">動態儀表板</button>
+              <button type="button" class="filter-pill" id="hud-raw" onclick="setHudMode('raw')" data-i18n="hudBtnRaw">原始紀錄文字</button>
+              <button type="button" class="filter-pill" id="hud-off" onclick="setHudMode('off')" data-i18n="hudBtnOff">關閉疊加</button>
+            </div>
+          </div>
+
+          <div class="hud-preview-box">
+            <svg viewBox="0 0 640 340" width="100%" height="280" style="display:block; object-fit:cover;" aria-hidden="true">
+              <rect width="640" height="340" fill="var(--map-water)" />
+              <path d="M 0 210 Q 170 120 330 185 T 640 165 L 640 340 L 0 340 Z" fill="var(--data-2)" opacity="0.32" />
+              <path d="M 0 250 Q 220 190 420 245 T 640 230 L 640 340 L 0 340 Z" fill="var(--primary)" opacity="0.22" />
+            </svg>
+            <div class="hud-overlay-layer" id="hud-overlay-layer"></div>
+          </div>
+          <p class="caption-sage" data-i18n="hudSimCaption">日常播放可隨時一鍵隱藏或切換文字檢視；工坊內支援自由拖曳儀表元件並合併 .m4a 音軌匯出。</p>
+        </div>
+
+        <figure class="panel" style="margin:0;">
+          <div class="media-frame" id="frame-hud-img">
+            <img src="iSeeUview_HUD_01.png" alt="iSeeU view Telemetry HUD overlay preview" onerror="markImageFallback('frame-hud-img')">
+            <div class="media-fallback">
+              <div class="label" style="margin-bottom: var(--space-sm);">iSeeUview_HUD_01.png</div>
+              <svg viewBox="0 0 800 480" width="100%" height="auto" aria-hidden="true">
+                <rect width="800" height="480" rx="8" fill="var(--background)" stroke="var(--outline-variant)" />
+                <rect x="24" y="24" width="752" height="310" rx="6" fill="var(--surface-muted)" stroke="var(--outline)" />
+                <rect x="44" y="44" width="170" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" />
+                <rect x="586" y="44" width="170" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--secondary)" />
+                <rect x="44" y="242" width="220" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" />
+                <rect x="24" y="352" width="752" height="104" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" />
+                <rect x="44" y="374" width="180" height="30" rx="15" fill="var(--surface-container)" />
+                <rect x="240" y="374" width="260" height="30" rx="6" fill="var(--primary-container)" />
+                <rect x="520" y="374" width="236" height="30" rx="6" fill="var(--primary)" />
+              </svg>
+            </div>
+          </div>
+          <figcaption class="caption-sage" data-i18n="capHudImg">運動與空拍儀表板編輯實景：套用風格模板並自訂速度、高度與迷你軌跡位置。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 6: 5-Unit Interactive Comic Guide -->
+    <section id="comics" class="section">
+      <div class="label" data-i18n="sec6Kicker">06 · 5 單元功能漫畫導覽</div>
+      <h2 class="headline section-title" id="sec6-title">
+        五篇輕鬆漫畫，<strong>快速看懂 iSeeU view 的日常妙用</strong>
+      </h2>
+      <p class="prose" data-i18n="sec6Desc">
+        點選左側單元或使用下方按鈕切換導覽頁面。當您切換網頁右上角的繁體中文與 English 語系時，漫畫圖頁也會同步切換成對應語言版本。
+      </p>
+
+      <div class="comic-shell">
+        <div class="comic-unit-list" id="comic-unit-list"></div>
+
+        <div class="comic-viewer-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div>
+              <div class="label" id="comic-unit-kicker">單元 1 / 5</div>
+              <h3 class="subhead" id="comic-unit-heading" style="margin:2px 0 0;">極速瀏覽與多格式整理</h3>
+            </div>
+            <div id="comic-subpage-wrap" style="display:none; gap:var(--space-xs);">
+              <button type="button" class="filter-pill active" id="subpage-1" onclick="setComicSubpage(0)" data-i18n="comicPage1">第 1 頁</button>
+              <button type="button" class="filter-pill" id="subpage-2" onclick="setComicSubpage(1)" data-i18n="comicPage2">第 2 頁</button>
+            </div>
+          </div>
+
+          <div class="comic-stage" id="comic-stage">
+            <img id="comic-img" src="assets/comics/comic_tw_unit1_01.webp" alt="iSeeU view feature comic unit 1" onerror="handleComicImageError()">
+            <div class="comic-svg-fallback" id="comic-fallback"></div>
+          </div>
+
+          <p class="caption-sage" id="comic-caption" style="text-align:center; margin-top:var(--space-md);"></p>
+
+          <div class="comic-nav-bar">
+            <button type="button" class="btn btn-sm" id="comic-prev-btn" onclick="stepComic(-1)" data-i18n="comicPrev">上一單元</button>
+            <span class="label" id="comic-file-badge" style="font-family:var(--font-mono);">assets/comics/comic_tw_unit1_01.webp</span>
+            <button type="button" class="btn btn-sm btn-primary" id="comic-next-btn" onclick="stepComic(1)" data-i18n="comicNext">下一單元</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Public Beta Feedback -->
+    <section id="feedback" class="section">
+      <div class="label" data-i18n="sec7Kicker">07 · 公開測試問題回報</div>
+      <h2 class="headline section-title" id="sec7-title">
+        遇到任何異常狀況，<strong>請直接協助我們回報改善</strong>
+      </h2>
+      <p class="prose" data-i18n="sec7Desc">
+        感謝每一位參與公開測試的使用者。只要在操作期間遇到程式閃退、畫面當機、匯出失敗或異常、預覽畫面顯示不正常等情況，都非常歡迎寄信告訴我們。
+      </p>
+
+      <div class="feedback-grid">
+        <div class="panel">
+          <h3 class="subhead" data-i18n="fbChecklistTitle">回報時請附上以下三項資訊</h3>
+          <ul class="feature-bullets">
+            <li>
+              <span class="bullet-icon" aria-hidden="true"><i data-lucide="camera" style="width:16px;height:16px;"></i></span>
+              <span data-i18n="fbItem1">螢幕截圖：發生閃退前、或畫面顯示異常當下的視窗截圖。</span>
+            </li>
+            <li>
+              <span class="bullet-icon" aria-hidden="true"><i data-lucide="list-checks" style="width:16px;height:16px;"></i></span>
+              <span data-i18n="fbItem2">操作過程說明：簡述您當時正開啟什麼格式的檔案（例如 .heic、.mts、加密 .pdf），以及依序點選了哪些功能。</span>
+            </li>
+            <li>
+              <span class="bullet-icon" aria-hidden="true"><i data-lucide="file-text" style="width:16px;height:16px;"></i></span>
+              <span data-i18n="fbItem3">系統執行記錄檔：可直接由軟體主選單內的「匯出系統執行記錄」按鈕一鍵另存並夾帶在信件中。</span>
+            </li>
+          </ul>
+
+          <div style="margin-top: var(--space-lg); padding-top: var(--space-md); border-top: var(--hairline);">
+            <div class="label" data-i18n="fbMailLabel">客服與測試回報信箱</div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm); margin-top:var(--space-xs);">
+              <span style="font-family:var(--font-mono); font-weight:500; font-size:1.05rem;">iamtwfjp@gmail.com</span>
+              <button type="button" class="btn btn-sm btn-primary" onclick="copyEmailAddress()" data-i18n="fbCopyEmail">複製信箱</button>
+              <a class="btn btn-sm" href="mailto:iamtwfjp@gmail.com?subject=iSeeU%20view%20Beta%20Feedback" data-i18n="fbOpenMail">開啟郵件程式寄信</a>
+            </div>
+            <div class="inline-status" id="email-copy-status" aria-live="polite"></div>
+            <p class="prose" style="margin-top:var(--space-sm); font-size:0.9rem;" data-i18n="fbGithubNote">
+              補充說明：若您習慣使用 GitHub，亦可選用專案頁面的 GitHub Issues 提交回報；沒有 GitHub 帳號直接使用上述信箱即可。
+            </p>
+          </div>
+        </div>
+
+        <div class="panel-tinted">
+          <div class="label" data-i18n="fbTemplateTitle">可直接複製使用的回報範本</div>
+          <div class="template-box" id="bug-template-text"></div>
+          <button type="button" class="btn btn-sm" onclick="copyBugTemplate()" data-i18n="fbCopyTemplate">複製回報格式範本</button>
+          <div class="inline-status" id="template-copy-status" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top: var(--space-lg);">
+        <h3 class="subhead" data-i18n="sysReqTitle">建議電腦執行環境 (Windows 免安裝綠色版)</h3>
+        <div class="batch-strip" style="margin-top: var(--space-sm);">
+          <div class="mini-card">
+            <h4 class="mini-card-title" data-i18n="sysReq1Title">作業系統</h4>
+            <p class="mini-card-desc" data-i18n="sysReq1Desc">Windows 10 (64-bit, 1903+) 或 Windows 11 (64-bit)，免安裝、不寫入系統登錄檔。</p>
+          </div>
+          <div class="mini-card">
+            <h4 class="mini-card-title" data-i18n="sysReq2Title">處理器與記憶體</h4>
+            <p class="mini-card-desc" data-i18n="sysReq2Desc">Intel i5 / AMD Ryzen 5 以上；最低 8 GB RAM（剪輯、3D 巡航與人臉追蹤建議 16 GB+）。</p>
+          </div>
+          <div class="mini-card">
+            <h4 class="mini-card-title" data-i18n="sysReq3Title">顯示與硬碟空間</h4>
+            <p class="mini-card-desc" data-i18n="sysReq3Desc">支援 Direct3D 11 內顯／獨顯；解壓縮約 850 MB，建議預留 2 GB 以上供模型與暫存使用。</p>
+          </div>
+          <div class="mini-card">
+            <h4 class="mini-card-title" data-i18n="sysReq4Title">網路連線需求</h4>
+            <p class="mini-card-desc" data-i18n="sysReq4Desc">看圖、轉檔與剪輯全程離線可用；僅檢查更新、地圖圖磚與首次下載 AI 模型需連網。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: License & Disclaimer -->
+    <section id="license" class="section">
+      <div class="label" data-i18n="sec8Kicker">08 · 使用授權與免責聲明</div>
+      <h2 class="headline section-title" id="sec8-title">
+        公開測試版<strong>使用授權與免責聲明</strong>
+      </h2>
+      <p class="prose" data-i18n="sec8Desc">
+        下載並執行 iSeeU view 公開測試版本，即代表您同意以下使用條款與隱私說明（本聲明同步提供繁體中文與英文版本，可由頁首切換語言檢視）。
+      </p>
+
+      <div class="legal-grid">
+        <article class="panel">
+          <h3 class="subhead" data-i18n="leg1Title">一、公開測試授權範圍</h3>
+          <p class="prose" data-i18n="leg1Body">本公開測試版本免費提供一般使用者於個人電腦環境下載、試用與功能評估。未經開發者書面同意，請勿擅自修改程式主體、移除品牌標示或將本軟體重新包裝作為商業販售與散佈用途。</p>
+        </article>
+
+        <article class="panel">
+          <h3 class="subhead" data-i18n="leg2Title">二、檔案安全與備份建議</h3>
+          <p class="prose" data-i18n="leg2Body">軟體內之檔案修復、格式轉檔、剪輯與儀表板匯出皆遵循「另存新檔」原則，不會直接覆蓋原始照片與影片。惟測試階段仍可能存在未知異常，請務必於測試前自行備份重要影像資料。</p>
+        </article>
+
+        <article class="panel">
+          <h3 class="subhead" data-i18n="leg3Title">三、隱私與本機處理聲明</h3>
+          <p class="prose" data-i18n="leg3Body">所有瀏覽、裁切、馬賽克追蹤、地圖位置讀取與檔案修復動作皆於您的個人電腦本機執行。本軟體不會主動蒐集、掃描或上傳您的私人相片、影片與座標紀錄至外部伺服器。</p>
+        </article>
+
+        <article class="panel">
+          <h3 class="subhead" data-i18n="leg4Title">四、免責聲明</h3>
+          <p class="prose" data-i18n="leg4Body">本公開測試版本係依「現況」提供，不保證在所有硬體規格或第三方檔案格式下均完全無誤。對於因使用或無法使用本測試軟體所造成之任何直接或間接損失，開發者不負賠償責任，並保留依測試回饋調整功能之權利。</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong style="font-weight:600;">iSeeU view</strong> · <span data-i18n="footerTag">公開測試與產品指南 (v1.0.0-beta.1)</span> ·
+        <a href="https://github.com/wenfa43/iSeeUview" target="_blank" rel="noopener" style="color:var(--primary); text-decoration:none; font-weight:500;">GitHub</a> ·
+        <a href="https://myservercloud.tw" target="_blank" rel="noopener" style="color:var(--primary); text-decoration:none; font-weight:500;">myservercloud.tw</a>
+      </div>
+      <div>
+        <span data-i18n="footerContact">問題回報信箱：iamtwfjp@gmail.com</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const I18N = {
+      tw: {
+        badgeBeta: `公開測試版`,
+        navBrowse: `瀏覽與管理`,
+        navStudio: `剪輯工坊`,
+        navMap: `地圖足跡`,
+        navTools: `實用工具`,
+        navTelemetry: `軌跡儀表`,
+        navComics: `漫畫導覽`,
+        navFeedback: `問題回報`,
+        heroKicker: `Windows 免安裝綠色體驗 · 本機離線運行`,
+        heroTitleHtml: `一個輕巧視窗，<strong>看懂你所有的照片、影片與生活軌跡</strong>`,
+        heroLede: `iSeeU view 是專為日常影像管理打造的多媒體看圖與整理工坊。免繁瑣安裝、不將私人檔案上傳雲端，從秒開上萬張相片與 1080p 60fps 影片預覽，到多軌剪輯馬賽克、旅遊地圖足跡與空拍儀表板，都在同一個流暢介面裡完成。`,
+        heroCtaDownload: `下載免費測試版 (GitHub)`,
+        heroCtaPrimary: `探索功能規格`,
+        heroCtaComic: `觀看 5 單元漫畫導覽`,
+        heroCtaBeta: `測試問題回報`,
+        heroNote: `公開測試進行中 (v1.0.0-beta.1)：支援 8 國介面語系即時切換（繁中／簡中／英／日／韓／德／西／法），歡迎日常使用者與測試夥伴提供回饋。`,
+        kpi1Label: `支援常見格式`,
+        kpi1Cap: `相片、相機原檔、影片、音訊與 PDF`,
+        kpi2Label: `建議流暢規格`,
+        kpi2Cap: `兼顧預覽順暢與檔案瘦身`,
+        kpi3Label: `整合專用工坊`,
+        kpi3Cap: `剪輯、地圖、批次處理與檔案修復`,
+        kpi4Label: `資料隱私處理`,
+        kpi4Cap: `全程本機離線，不擅自覆寫原檔`,
+        sec1Kicker: `01 · 核心看圖與檔案瀏覽`,
+        sec1TitleHtml: `極速開圖與影片預覽，<strong>不必再為不同格式切換好幾個軟體</strong>`,
+        sec1Desc: `開啟資料夾即可一覽縮圖牆與大圖預覽。不論是手機拍的 HEIC 照片、單眼相機原始檔、高畫質錄影、現場錄音，還是合約與旅行 PDF 文件，點選就能直接查看。`,
+        fmtAll: `全部可預覽格式`,
+        fmtPhoto: `靜態相片與原檔`,
+        fmtMedia: `動態影片與音訊`,
+        fmtDoc: `文件與文字紀錄`,
+        tblCat: `檔案類別`,
+        tblExt: `支援副檔名`,
+        tblCapability: `預覽與日常整理功能`,
+        batch1Title: `無損旋轉與基礎編修`,
+        batch1Desc: `隨手裁切比例、修正直橫方向並即時放大檢視細節，保留原始清晰度。`,
+        batch2Title: `批次更名與格式轉換`,
+        batch2Desc: `一次選取多張照片統一重新編號命名，或整批調整尺寸與存成常見格式。`,
+        batch3Title: `拍攝時間批次校對`,
+        batch3Desc: `出國忘記調相機時區、或掃描老照片缺日期，可整批前後微調拍攝時間。`,
+        batch4Title: `一鍵清除隱私資訊`,
+        batch4Desc: `分享照片前快速抹除拍攝地點座標與相機資訊，保護住家與個人隱私。`,
+        sec2Kicker: `02 · 影音剪輯工坊 (Media Studio)`,
+        sec2TitleHtml: `多軌剪輯與<strong>框選追蹤馬賽克</strong>，日常影片剪接剛剛好`,
+        sec2Desc: `不需要學會複雜的專業剪片軟體，在工坊裡就能完成多軌時間軸編排。針對街拍與行車錄影最頭痛的隱私問題，只要框選畫面中的路人臉孔或車牌，遮罩就會自動跟著目標移動。`,
+        studioListLabel: `多軌編輯與規格轉檔重點`,
+        studioB1: `獨立視窗多軌剪輯：支援影片主軌（A/B 無縫預載換段）、獨立 .srt 字幕軌、背景配樂、GIF 動態浮水印與子母畫面疊加。`,
+        studioB2: `智慧人臉保護＋通用機敏物追蹤：一鍵自動偵測人臉並支援「鎖定主角、其餘路人自動打碼」，亦可手動框選車牌、螢幕或證件自動追蹤與接續追蹤；提供像素馬賽克、高斯模糊與毛玻璃霧化。`,
+        studioB3: `跨片段遮罩不失效：遮罩設定在獨立的時間軌道上，就算把影片剪開成多段，路人馬賽克依然連貫不斷裂。`,
+        studioB4: `格式轉檔與尺寸瘦身：將 .mts、.avi、.mov 轉為通用 .mp4，提供原尺寸 / 1080p / 720p 與 30 fps / 60 fps 選項，並可快速修剪起訖點或擷取高畫質影格存成照片。`,
+        simTitle: `互動模擬：框選追蹤馬賽克與跨片段時間軸`,
+        simStyleLabel: `遮罩樣式`,
+        maskPixel: `像素馬賽克`,
+        maskBlur: `高斯模糊`,
+        maskFrost: `毛玻璃霧化`,
+        simShapeLabel: `遮罩形狀`,
+        shapeRound: `圓角矩形`,
+        shapeRect: `矩形`,
+        simScrubLabel: `拖動預覽時間軸（影片在 6.0 秒處剪開成兩段，遮罩軌依然連續）`,
+        laneMask: `馬賽克軌`,
+        laneVideo: `影片主軌`,
+        laneSub: `字幕 / 浮水印`,
+        laneMusic: `配樂 / 子母`,
+        capStudioImg: `影音剪輯工坊實景：多軌時間軸搭配預覽畫面即時疊加字幕、子母畫面與追蹤遮罩。`,
+        capTrimImg: `快速修剪與轉檔瘦身：可指定起訖片段、1080p / 720p 與 30 / 60 fps 匯出規格。`,
+        sec3Kicker: `03 · 地圖與旅遊足跡工坊`,
+        sec3TitleHtml: `依拍攝時間串起景點，<strong>把散落各地的照片變成旅行路線</strong>`,
+        sec3Desc: `進入地圖模式後，可勾選「包含子資料夾」把帶有座標的照片與影片直接顯示在地圖上。開啟「旅行足跡模式」依拍攝時間畫出路線並自由調整播放速度（0.1s–10s）；更能透過「3D 巡航動畫」匯入 .gpx / .kml / 空拍 .srt 軌跡搭配 GPS 照片路標，自訂橫直式 16:9 / 9:16、衛星／地形圖層與配樂，一鍵產出高畫質 3D 飛越旅遊短片。`,
+        mapSimHeading: `旅行足跡互動體驗`,
+        mapToggleTrail: `啟用旅行足跡連線`,
+        mapSliderLabel: `時間進度滑桿（左右滑動篩選旅遊階段）`,
+        sec4Kicker: `04 · 日常實用小工具`,
+        sec4TitleHtml: `日常整理一定會用到的<strong>六項高頻工具，隨開即用</strong>`,
+        sec4Desc: `從快速去背製作簡報素材、檔案破圖與壞軌搶救，到開啟加密 PDF 文件或交給其他習慣的修圖軟體處理，都不必再上網找來路不明的網頁工具。`,
+        tool1Title: `智慧透明去背（相片＋動圖）`,
+        tool1Desc: `離線一鍵保留照片主體輸出透明 PNG，亦支援將短影片去背匯出成透明動態 GIF（輕量模型首次使用才按需下載，不佔初始體積）。`,
+        tool2Title: `極速合併`,
+        tool2Desc: `將兩段或多段同規格的影片快速接合成一段完整 .mp4，不需重新漫長等待即可完成整段輸出。`,
+        tool3Title: `精華片段轉 GIF`,
+        tool3Desc: `在影片中選定 3 至 5 秒精彩畫面直接轉存為動態 .gif 或 .webp，檔案輕巧，在聊天軟體中即時就能播放。`,
+        tool4Title: `損壞檔案檢測與修復`,
+        tool4Desc: `自動掃描無法顯示的半截破圖或播到一半會卡住的影片，盡力搶救可用畫面與播放時間索引，並一律另存新檔保護原檔。`,
+        tool5Title: `密碼保護 PDF 開啟`,
+        tool5Desc: `瀏覽設有密碼的電子帳單、合約或加密作品集 .pdf 時，直接輸入密碼就能安全開啟並順暢翻頁。`,
+        tool6Title: `外部程式開啟`,
+        tool6Desc: `預覽到需要精細修圖或進一步後製的檔案時，一鍵直接交由電腦裡已安裝的其他慣用軟體接手開啟。`,
+        sec5Kicker: `05 · 運動與空拍軌跡儀表板`,
+        sec5TitleHtml: `飛行與騎乘數據變身<strong>浮空動態儀表板，還可合併錄音匯出</strong>`,
+        sec5Desc: `播放空拍機或運動攝影機影片時，只要同資料夾內有同名 .srt 或 .gpx 紀錄檔，畫面就能同步顯示時速、海拔高度、爬升率與拍攝數值；在剪輯工坊裡更可套用多種儀表版型、自由拖曳擺放元件與縮放尺寸，並勾選合併同名 .m4a 現場錄音一起匯出為全新 .mp4。`,
+        hudModeLabel: `預覽顯示模式切換`,
+        hudBtnDash: `動態儀表板`,
+        hudBtnRaw: `原始紀錄文字`,
+        hudBtnOff: `關閉疊加`,
+        hudSimCaption: `日常播放可隨時一鍵隱藏或切換文字檢視；工坊內支援自由拖曳儀表元件並合併 .m4a 音軌匯出。`,
+        capHudImg: `運動與空拍儀表板編輯實景：套用風格模板並自訂速度、高度與迷你軌跡位置。`,
+        sec6Kicker: `06 · 5 單元功能漫畫導覽`,
+        sec6TitleHtml: `五篇輕鬆漫畫，<strong>快速看懂 iSeeU view 的日常妙用</strong>`,
+        sec6Desc: `點選左側單元或使用下方按鈕切換導覽頁面。當您切換網頁右上角的繁體中文與 English 語系時，漫畫圖頁也會同步切換成對應語言版本。`,
+        comicPage1: `第 1 頁`,
+        comicPage2: `第 2 頁`,
+        comicPrev: `上一單元`,
+        comicNext: `下一單元`,
+        sec7Kicker: `07 · 公開測試問題回報`,
+        sec7TitleHtml: `遇到任何異常狀況，<strong>請直接協助我們回報改善</strong>`,
+        sec7Desc: `感謝每一位參與公開測試的使用者。只要在操作期間遇到程式閃退、畫面當機、匯出失敗或異常、預覽畫面顯示不正常等情況，都非常歡迎寄信告訴我們。`,
+        fbChecklistTitle: `回報時請附上以下三項資訊`,
+        fbItem1: `螢幕截圖：發生閃退前、或畫面顯示異常當下的視窗截圖。`,
+        fbItem2: `操作過程說明：簡述您當時正開啟什麼格式的檔案（例如 .heic、.mts、加密 .pdf），以及依序點選了哪些功能。`,
+        fbItem3: `系統執行記錄檔：可直接由軟體主選單內的「匯出系統執行記錄」按鈕一鍵另存並夾帶在信件中。`,
+        fbMailLabel: `客服與測試回報信箱`,
+        fbCopyEmail: `複製信箱`,
+        fbOpenMail: `開啟郵件程式寄信`,
+        fbGithubNote: `補充說明：若您習慣使用 GitHub，亦可選用專案頁面的 GitHub Issues 提交回報；沒有 GitHub 帳號直接使用上述信箱即可。`,
+        fbTemplateTitle: `可直接複製使用的回報範本`,
+        fbCopyTemplate: `複製回報格式範本`,
+        bugTemplate: `【問題類型】閃退 / 當機 / 匯出異常 / 預覽異常\n【使用的檔案格式】例如 .jpg / .heic / .mp4 / .mts / .pdf\n【操作過程說明】\n1. 我先開啟了...\n2. 接著點擊...\n3. 出現的異常狀況是...\n【附件確認】已附上「螢幕截圖」與「系統執行記錄檔」`,
+        sec8Kicker: `08 · 使用授權與免責聲明`,
+        sec8TitleHtml: `公開測試版<strong>使用授權與免責聲明</strong>`,
+        sec8Desc: `下載並執行 iSeeU view 公開測試版本，即代表您同意以下使用條款與隱私說明（本聲明同步提供繁體中文與英文版本，可由頁首切換語言檢視）。`,
+        leg1Title: `一、公開測試授權範圍`,
+        leg1Body: `本公開測試版本免費提供一般使用者於個人電腦環境下載、試用與功能評估。未經開發者書面同意，請勿擅自修改程式主體、移除品牌標示或將本軟體重新包裝作為商業販售與散佈用途。`,
+        leg2Title: `二、檔案安全與備份建議`,
+        leg2Body: `軟體內之檔案修復、格式轉檔、剪輯與儀表板匯出皆遵循「另存新檔」原則，不會直接覆蓋原始照片與影片。惟測試階段仍可能存在未知異常，請務必於測試前自行備份重要影像資料。`,
+        leg3Title: `三、隱私與本機處理聲明`,
+        leg3Body: `所有瀏覽、裁切、馬賽克追蹤、地圖位置讀取與檔案修復動作皆於您的個人電腦本機執行。本軟體不會主動蒐集、掃描或上傳您的私人相片、影片與座標紀錄至外部伺服器。`,
+        leg4Title: `四、免責聲明`,
+        leg4Body: `本公開測試版本係依「現況」提供，不保證在所有硬體規格或第三方檔案格式下均完全無誤。對於因使用或無法使用本測試軟體所造成之任何直接或間接損失，開發者不負賠償責任，並保留依測試回饋調整功能之權利。`,
+        footerTag: `公開測試與產品指南 (v1.0.0-beta.1)`,
+        sysReqTitle: `建議電腦執行環境 (Windows 免安裝綠色版)`,
+        sysReq1Title: `作業系統`,
+        sysReq1Desc: `Windows 10 (64-bit, 1903+) 或 Windows 11 (64-bit)，免安裝、不寫入系統登錄檔。`,
+        sysReq2Title: `處理器與記憶體`,
+        sysReq2Desc: `Intel i5 / AMD Ryzen 5 以上；最低 8 GB RAM（剪輯、3D 巡航與人臉追蹤建議 16 GB+）。`,
+        sysReq3Title: `顯示與硬碟空間`,
+        sysReq3Desc: `支援 Direct3D 11 內顯／獨顯；解壓縮約 850 MB，建議預留 2 GB 以上供模型與暫存使用。`,
+        sysReq4Title: `網路連線需求`,
+        sysReq4Desc: `看圖、轉檔與剪輯全程離線可用；僅檢查更新、地圖圖磚與首次下載 AI 模型需連網。`,
+        footerContact: `問題回報信箱：iamtwfjp@gmail.com`,
+        copiedEmail: `已複製信箱：iamtwfjp@gmail.com`,
+        copiedTemplate: `已複製回報範本，可直接貼到信件中填寫。`,
+        clipA: `目前時間點：片段 A`,
+        clipB: `目前時間點：片段 B（遮罩跨段連續）`
+      },
+      en: {
+        badgeBeta: `Public Beta`,
+        navBrowse: `Browse`,
+        navStudio: `Media Studio`,
+        navMap: `Travel Map`,
+        navTools: `Utilities`,
+        navTelemetry: `Telemetry HUD`,
+        navComics: `Comic Guide`,
+        navFeedback: `Feedback`,
+        heroKicker: `Portable Windows Experience · 100% Offline & Local`,
+        heroTitleHtml: `One calm window for <strong>every photo, video, and travel memory</strong>`,
+        heroLede: `iSeeU view is an all-in-one desktop media browser and creative workshop built for everyday users. Enjoy instant folder browsing and smooth 1080p 60fps video playback without heavy setup, plus multi-track editing with object-tracking mosaic, travel footprint maps, and drone telemetry overlays—all offline on your own PC.`,
+        heroCtaDownload: `Download Free Beta (GitHub)`,
+        heroCtaPrimary: `Explore Formats & Features`,
+        heroCtaComic: `Read 5-Unit Comic Guide`,
+        heroCtaBeta: `Report Beta Feedback`,
+        heroNote: `Public Beta Open (v1.0.0-beta.1): Instant switching across 8 UI languages (ZH-TW, ZH-CN, EN, JA, KO, DE, ES, FR). Everyday users and testers are warmly welcome.`,
+        kpi1Label: `Supported Formats`,
+        kpi1Cap: `Photos, camera RAW, video, audio & PDF`,
+        kpi2Label: `Smooth Playback Cap`,
+        kpi2Cap: `Balanced clarity & compact file sizes`,
+        kpi3Label: `Built-in Workshops`,
+        kpi3Cap: `Editing, maps, batch tools & file repair`,
+        kpi4Label: `Local Privacy`,
+        kpi4Cap: `Everything stays on your PC; originals safe`,
+        sec1Kicker: `01 · Photo, Video & File Browsing`,
+        sec1TitleHtml: `Instant photo & video browsing—<strong>no more juggling five separate apps</strong>`,
+        sec1Desc: `Open any folder to browse crisp thumbnails and full-screen previews right away. Whether it is phone HEIC shots, camera RAW files, high-frame-rate video clips, voice recordings, or multi-page PDF documents, everything opens in one place.`,
+        fmtAll: `All Previewable Formats`,
+        fmtPhoto: `Photos & Camera RAW`,
+        fmtMedia: `Video & Audio`,
+        fmtDoc: `Documents & Logs`,
+        tblCat: `Category`,
+        tblExt: `Supported Extensions`,
+        tblCapability: `Preview & Everyday Organization`,
+        batch1Title: `Lossless Rotate & Basic Edits`,
+        batch1Desc: `Crop aspect ratios, fix portrait/landscape orientation, and zoom smoothly without losing sharpness.`,
+        batch2Title: `Batch Rename & Convert`,
+        batch2Desc: `Select dozens of photos to renumber filenames at once or resize and convert them into everyday formats.`,
+        batch3Title: `Batch Timestamp Adjustment`,
+        batch3Desc: `Fix camera clock offsets after international trips or add proper dates to scanned family photos in batches.`,
+        batch4Title: `One-Click Privacy Scrub`,
+        batch4Desc: `Remove embedded location coordinates and camera details before sharing photos online.`,
+        sec2Kicker: `02 · Media Studio (Multi-Track Editor)`,
+        sec2TitleHtml: `Multi-track editing & <strong>object-tracking mosaic</strong> made approachable`,
+        sec2Desc: `No steep learning curve required. Arrange clips, subtitles, music, watermarks, and picture-in-picture layers on a clear timeline—and draw a box over moving passersby or license plates so privacy masks follow them automatically.`,
+        studioListLabel: `Multi-Track Editing & Export Highlights`,
+        studioB1: `Standalone multi-track studio: Combine main video clips (with A/B seamless pre-roll), .srt subtitle tracks, background music, animated GIF watermarks, and picture-in-picture layers.`,
+        studioB2: `Auto face protection & object tracking: Automatically detect faces and blur passersby while keeping main subjects sharp, or box plates, screens, and documents with forward-continuation tracking in Pixelate, Gaussian, or Frosted styles.`,
+        studioB3: `Unbroken across clip splits: Masks live on an independent track, so splitting a video clip into segments never breaks or resets your privacy blur.`,
+        studioB4: `Friendly resize & format export: Convert .mts, .avi, or .mov into standard .mp4 with Original / 1080p / 720p and 30 fps / 60 fps presets, trim start/end points, or capture still frames.`,
+        simTitle: `Interactive Demo: Tracking Mosaic Across Split Clips`,
+        simStyleLabel: `Mask Style`,
+        maskPixel: `Pixel Mosaic`,
+        maskBlur: `Gaussian Blur`,
+        maskFrost: `Frosted Glass`,
+        simShapeLabel: `Mask Shape`,
+        shapeRound: `Rounded`,
+        shapeRect: `Rectangle`,
+        simScrubLabel: `Scrub timeline (Video is split at 6.0s, while the Mask Track stays continuous)`,
+        laneMask: `Mask Track`,
+        laneVideo: `Video Track`,
+        laneSub: `Text / Logo`,
+        laneMusic: `Music / PiP`,
+        capStudioImg: `Media Studio preview: Multi-track timeline with live subtitles, picture-in-picture, and tracking mosaic.`,
+        capTrimImg: `Quick Trim & Resize: Set A/B points and export in 1080p / 720p at 30 or 60 fps.`,
+        sec3Kicker: `03 · Map & Travel Footprint`,
+        sec3TitleHtml: `Connect photos by capture time to <strong>relive your entire travel route</strong>`,
+        sec3Desc: `Switch to Map view (with subfolder scanning) to see geotagged photos and videos pinned on the map. Enable Travel Footprint mode with adjustable playback speed (0.1s–10s), or launch 3D Route Flyover to turn .gpx / .kml / drone .srt tracks plus GPS photo stops into 16:9 or 9:16 3D aerial recap videos with music.`,
+        mapSimHeading: `Interactive Travel Footprint Explorer`,
+        mapToggleTrail: `Show Travel Route Line`,
+        mapSliderLabel: `Time Range Slider (drag to filter trip stages)`,
+        sec4Kicker: `04 · Practical Everyday Utilities`,
+        sec4TitleHtml: `Six everyday utilities <strong>ready whenever you need them</strong>`,
+        sec4Desc: `Remove photo backgrounds for slides, merge clips quickly, make lightweight GIFs, rescue damaged files safely, open password-protected PDFs, or hand off files to your favorite external editor.`,
+        tool1Title: `Transparent Background Removal (Photo & GIF)`,
+        tool1Desc: `Remove photo backgrounds offline into transparent PNGs, or export short clips as transparent animated GIFs (lightweight AI models download on demand on first use).`,
+        tool2Title: `Fast Video Merge`,
+        tool2Desc: `Join two or more matching video clips into one seamless .mp4 file quickly without long re-encoding waits.`,
+        tool3Title: `Clip to GIF / WebP`,
+        tool3Desc: `Turn a 3–5 second highlight from any video into a compact animated .gif or .webp ready for instant messaging.`,
+        tool4Title: `File Check & Safe Repair`,
+        tool4Desc: `Spot half-loaded broken images or stuttering videos, recover playable frames and playback indexes, and always save as a new copy.`,
+        tool5Title: `Password-Protected PDF`,
+        tool5Desc: `Enter your password directly inside iSeeU view to unlock and flip through protected bills, contracts, or portfolios.`,
+        tool6Title: `Open with External App`,
+        tool6Desc: `Need heavy retouching on a specific file? Hand it off with one click to any external software installed on your PC.`,
+        sec5Kicker: `05 · Sports & Drone Telemetry Dashboard`,
+        sec5TitleHtml: `Turn flight & ride logs into a <strong>live HUD overlay with audio merge</strong>`,
+        sec5Desc: `When playing drone or action-camera clips with a matching .srt or .gpx file in the same folder, iSeeU view displays speed, altitude, climb rate, and camera exposure cleanly on screen. In the workshop, pick templates, drag and resize widgets freely, and merge matching .m4a voice recordings into a new .mp4.`,
+        hudModeLabel: `Playback Overlay Mode`,
+        hudBtnDash: `Telemetry HUD`,
+        hudBtnRaw: `Raw Log Text`,
+        hudBtnOff: `Hide Overlay`,
+        hudSimCaption: `Toggle telemetry visibility anytime during playback; drag & scale widgets and merge .m4a audio when exporting.`,
+        capHudImg: `Telemetry Dashboard Editor: Apply visual templates and position speed, altitude, and mini route gauges.`,
+        sec6Kicker: `06 · 5-Unit Interactive Comic Guide`,
+        sec6TitleHtml: `Five short comic strips to <strong>see iSeeU view in action</strong>`,
+        sec6Desc: `Select a unit on the left or step through the carousel below. Switching between 繁體中文 and English in the top bar automatically updates the comic pages to match your chosen language.`,
+        comicPage1: `Page 1`,
+        comicPage2: `Page 2`,
+        comicPrev: `Previous Unit`,
+        comicNext: `Next Unit`,
+        sec7Kicker: `07 · Public Beta Bug Reporting`,
+        sec7TitleHtml: `Spot a crash or display glitch? <strong>Help us make the beta better</strong>`,
+        sec7Desc: `Thank you for testing iSeeU view! If you encounter any crash, freeze, export failure, or preview display issue, please send a quick report to our support inbox.`,
+        fbChecklistTitle: `Please include these three items in your report`,
+        fbItem1: `Screenshot: A capture of the window showing the error or visual glitch.`,
+        fbItem2: `Steps to reproduce: Which file format you opened (such as .heic, .mts, or protected .pdf) and which buttons you clicked.`,
+        fbItem3: `System log file: Use the built-in "Export System Logs" menu option to save and attach the log file.`,
+        fbMailLabel: `Beta Support Email`,
+        fbCopyEmail: `Copy Email`,
+        fbOpenMail: `Compose Email`,
+        fbGithubNote: `Optional channel: You may also submit reports via GitHub Issues on the repository page if you prefer.`,
+        fbTemplateTitle: `Copyable Bug Report Template`,
+        fbCopyTemplate: `Copy Report Template`,
+        bugTemplate: `[Issue Type] Crash / Freeze / Export Error / Preview Glitch\n[File Format] e.g. .jpg / .heic / .mp4 / .mts / .pdf\n[Steps to Reproduce]\n1. I opened...\n2. Then I clicked...\n3. What happened instead...\n[Attachments] Screenshot + Exported System Log file attached`,
+        sec8Kicker: `08 · License & Disclaimer`,
+        sec8TitleHtml: `Public Beta <strong>License & Disclaimer</strong>`,
+        sec8Desc: `By downloading or running the iSeeU view Public Beta, you agree to the usage terms and privacy notice below.`,
+        leg1Title: `1. Public Beta Usage Scope`,
+        leg1Body: `This Public Beta is provided free of charge for personal evaluation and everyday testing on your own computer. Please do not modify the program, remove branding, or redistribute repackaged copies commercially without permission.`,
+        leg2Title: `2. File Safety & Backup Reminder`,
+        leg2Body: `All file repairs, conversions, trims, and dashboard exports follow a "Save As New File" rule and never overwrite originals. Still, because this is a public beta, please back up irreplaceable photos and videos beforehand.`,
+        leg3Title: `3. Offline Privacy Guarantee`,
+        leg3Body: `All browsing, cropping, object-tracking mosaic, map display, and file repair run locally on your PC. iSeeU view never uploads your personal photos, videos, or location data to external servers.`,
+        leg4Title: `4. As-Is Disclaimer`,
+        leg4Body: `This Public Beta software is provided "as is" without warranties regarding specific hardware configurations or third-party files. The developer is not liable for indirect data loss and reserves the right to refine features based on beta feedback.`,
+        footerTag: `Public Beta & Feature Guide (v1.0.0-beta.1)`,
+        sysReqTitle: `Recommended System Requirements (Portable Windows x64)`,
+        sysReq1Title: `Operating System`,
+        sysReq1Desc: `Windows 10 (64-bit, 1903+) or Windows 11 (64-bit). Zero installation, zero registry writes.`,
+        sysReq2Title: `CPU & Memory`,
+        sysReq2Desc: `Intel Core i5 / AMD Ryzen 5 or newer; 8 GB RAM minimum (16 GB+ recommended for Studio, 3D Flyover & face tracking).`,
+        sysReq3Title: `Graphics & Storage`,
+        sysReq3Desc: `Direct3D 11 compatible GPU; ~850 MB unpacked, 2 GB+ free space recommended for on-demand AI models and exports.`,
+        sysReq4Title: `Internet Connection`,
+        sysReq4Desc: `Browsing, editing, and conversion work 100% offline. Internet is only needed for update checks, map tiles, and first-time AI model downloads.`,
+        footerContact: `Support & Bug Reports: iamtwfjp@gmail.com`,
+        copiedEmail: `Copied email: iamtwfjp@gmail.com`,
+        copiedTemplate: `Copied bug report template to clipboard.`,
+        clipA: `Playhead: Clip A`,
+        clipB: `Playhead: Clip B (mask stays continuous)`
+      }
+    };
+
+    const FORMAT_ROWS = [
+      {
+        cat: 'photo',
+        catTw: `日常與網路相片`,
+        catEn: `Everyday & Web Photos`,
+        ext: `.jpg  .jpeg  .png  .webp  .bmp  .gif  .ico  .tif  .tiff`,
+        descTw: `秒開縮圖與全螢幕無損縮放檢視，支援裁切、旋轉與批次更名 / 轉檔。`,
+        descEn: `Instant thumbnail wall, smooth zoom, crop, rotate, and batch rename or convert.`
+      },
+      {
+        cat: 'photo',
+        catTw: `手機高效率相片`,
+        catEn: `Mobile High-Efficiency Photos`,
+        ext: `.heic  .heif`,
+        descTw: `直接瀏覽 iPhone 與現代手機拍攝的相片，不需額外轉檔就能預覽與整理。`,
+        descEn: `Preview iPhone and modern smartphone photos directly without pre-converting.`
+      },
+      {
+        cat: 'photo',
+        catTw: `向量圖示與高動態影像`,
+        catEn: `Vector & High Dynamic Range`,
+        ext: `.svg  .hdr  .exr`,
+        descTw: `支援設計向量圖示清晰預覽，以及 3D 環境貼圖自動調色預覽（不偏黑或過曝）。`,
+        descEn: `Crisp vector graphics preview plus automatic tone-balanced preview for 3D HDR/EXR scenes.`
+      },
+      {
+        cat: 'photo',
+        catTw: `相機與手機原始檔`,
+        catEn: `Camera & ProRAW Originals`,
+        ext: `.dng  .arw  .cr2  .cr3  .nef  .raf  .orf`,
+        descTw: `直接瀏覽各大相機廠牌原始檔，並讀取拍攝參數與地點座標供地圖整理使用。`,
+        descEn: `Preview major camera RAW files and read shooting info and GPS tags for map organizing.`
+      },
+      {
+        cat: 'media',
+        catTw: `高畫質影片與動圖`,
+        catEn: `Videos & Animated Clips`,
+        ext: `.mp4  .mov  .mkv  .avi  .mts  (動態 .gif  .webp)`,
+        descTw: `自動擷取首幀縮圖，預覽區與全螢幕流暢播放（最高順暢支援 1080p 60fps），可送入剪輯工坊修剪或轉檔。`,
+        descEn: `First-frame thumbnails and smooth playback up to 1080p 60fps, ready for Studio trimming or .mp4 conversion.`
+      },
+      {
+        cat: 'media',
+        catTw: `純音訊預覽試聽`,
+        catEn: `Audio Playback in Preview`,
+        ext: `.m4a  .mp3  .wav`,
+        descTw: `錄音與配樂素材不必另開音樂播放器，點選即可在預覽區直接播放試聽。`,
+        descEn: `Play voice recordings and music tracks directly inside the preview pane without switching apps.`
+      },
+      {
+        cat: 'doc',
+        catTw: `文件與純文字檢視`,
+        catEn: `Documents & Plain Text`,
+        ext: `.pdf  .txt`,
+        descTw: `支援 .pdf 首頁縮圖、多頁極速翻頁與輸入密碼開啟加密 PDF，以及 .txt 筆記快速瀏覽。`,
+        descEn: `Fast PDF page flipping (including password-protected PDFs) and instant .txt note viewing.`
+      },
+      {
+        cat: 'doc',
+        catTw: `字幕與飛行紀錄`,
+        catEn: `Subtitles & Flight Logs`,
+        ext: `.srt  .gpx  .kml`,
+        descTw: `可直接檢視 .srt / .gpx / .kml 內容，搭配影片自動變身即時儀表板，或匯入「3D 巡航動畫」製作旅遊短片。`,
+        descEn: `Inspect .srt / .gpx / .kml logs directly, pair with video for live telemetry HUD overlays, or generate 3D Route Flyover videos.`
+      }
+    ];
+
+    const TRAVEL_STOPS = [
+      {
+        day: 1,
+        x: 205,
+        y: 120,
+        twName: `第 1 天 · 淡水海岸出發`,
+        enName: `Day 1 · Tamsui Coast Start`,
+        time: `09:20`,
+        photos: 14
+      },
+      {
+        day: 2,
+        x: 345,
+        y: 155,
+        twName: `第 2 天 · 山林觀景步道`,
+        enName: `Day 2 · Forest Ridge Trail`,
+        time: `14:05`,
+        photos: 28
+      },
+      {
+        day: 3,
+        x: 470,
+        y: 118,
+        twName: `第 3 天 · 東岸漁港午餐`,
+        enName: `Day 3 · East Harbor Lunch`,
+        time: `12:40`,
+        photos: 19
+      },
+      {
+        day: 4,
+        x: 590,
+        y: 188,
+        twName: `第 4 天 · 夕陽燈塔打卡`,
+        enName: `Day 4 · Lighthouse Sunset`,
+        time: `17:35`,
+        photos: 36
+      },
+      {
+        day: 5,
+        x: 455,
+        y: 258,
+        twName: `第 5 天 · 湖畔營地返程`,
+        enName: `Day 5 · Lakeside Camp Return`,
+        time: `10:15`,
+        photos: 22
+      }
+    ];
+
+    const COMIC_UNITS = [
+      {
+        id: 1,
+        twTitle: `單元 1 · 極速瀏覽與多格式整理`,
+        enTitle: `Unit 1 · Instant Multi-Format Browsing`,
+        twSummary: `相片、相機原檔、1080p 影片、音訊與加密 PDF，不必再切換五個程式，一個視窗一次看齊。`,
+        enSummary: `Browse photos, RAW originals, 1080p videos, audio, and protected PDFs all inside one calm window.`,
+        twFiles: [`assets/comics/comic_tw_unit1_01.webp`],
+        enFiles: [`assets/comics/comic_en_unit1_01.webp`],
+        panelsTw: [
+          `「每次整理旅遊資料夾，看照片、看影片、開 PDF 都要換軟體好累…」`,
+          `「試試 iSeeU view！HEIC、RAW、MP4 甚至 .m4a 錄音直接點開預覽。」`,
+          `「連加密的帳單 PDF 也能輸密碼直接翻頁，縮圖載入超順！」`,
+          `「還可批次更名、調整時差與清除地點隱私，整理速度快一倍！」`
+        ],
+        panelsEn: [
+          `"Opening photos, videos, and PDFs in separate apps every trip is exhausting…"`,
+          `"Try iSeeU view! Preview HEIC, RAW, MP4, and even .m4a audio in one place."`,
+          `"Even password-protected PDFs open smoothly right beside your folder thumbnails!"`,
+          `"Plus batch rename, timezone fix, and privacy scrub—twice as fast."`
+        ]
+      },
+      {
+        id: 2,
+        twTitle: `單元 2 · 地圖足跡與旅程路線`,
+        enTitle: `Unit 2 · Map & Travel Footprint`,
+        twSummary: `照片不再是一堆散落檔名。打開旅行足跡模式，依拍攝時間串起景點，在地圖上重溫每一天的風景。`,
+        enSummary: `Enable Travel Footprint mode to connect photos chronologically on the map and relive every stop of your trip.`,
+        twFiles: [`assets/comics/comic_tw_unit2_01.webp`],
+        enFiles: [`assets/comics/comic_en_unit2_01.webp`],
+        panelsTw: [
+          `「五天四夜拍了八百張照片，完全想不起來這張海景是在哪一站拍的…」`,
+          `「切換到地圖模式並開啟『旅行足跡』，系統依時間把打卡點串成路線！」`,
+          `「單眼相機沒 GPS？直接在地圖點一下位置，整批照片立刻補齊座標。」`,
+          `「還能匯入 .gpx / .kml 軌跡檔，一鍵匯出專屬的『3D 巡航動畫』短片！」`
+        ],
+        panelsEn: [
+          `"800 trip photos and I already forgot which cove this beach shot came from…"`,
+          `"Turn on Travel Footprint on the map—your stops connect in chronological order!"`,
+          `"DSLR missing GPS? Click a spot on the map to batch-apply coordinates."`,
+          `"Or load a .gpx / .kml track to export a 3D Route Flyover recap video!"`
+        ]
+      },
+      {
+        id: 3,
+        twTitle: `單元 3 · 多軌剪輯工坊`,
+        enTitle: `Unit 3 · Multi-Track Media Studio`,
+        twSummary: `不需複雜剪片軟體，在獨立多軌工坊輕鬆完成片段分割、調速轉場、字幕配樂、子母畫面與高畫質匯出（共 2 頁）。`,
+        enSummary: `Split clips, adjust speed & transitions, add subtitles, music, and PiP overlays in one approachable multi-track studio (2 pages).`,
+        twFiles: [`assets/comics/comic_tw_unit3_01.webp`, `assets/comics/comic_tw_unit3_02.webp`],
+        enFiles: [`assets/comics/comic_en_unit3_01.webp`, `assets/comics/comic_en_unit3_02.webp`],
+        panelsTw: [
+          `「想把幾段旅遊影片接在一起、加上字幕和配樂，但專業剪輯軟體太複雜了…」`,
+          `「打開影音剪輯工坊！影片主軌、字幕軌、配樂與子母畫面一目了然。」`,
+          `「支援片段分割、0.25x–4x 調速、轉場特效與浮水印，拖拉就能完成排版。」`,
+          `「還能儲存專案檔隨時續剪，一鍵匯出 1080p MP4 超省心！」`
+        ],
+        panelsEn: [
+          `"I just want to combine trip clips with music and captions—pro editors feel overwhelming…"`,
+          `"Open Media Studio! Video, subtitles, music, and PiP tracks are crystal clear."`,
+          `"Split clips, adjust 0.25x–4x speed, add transitions and logos with simple drag-and-drop."`,
+          `"Save projects anytime and export crisp 1080p MP4 in one click!"`
+        ]
+      },
+      {
+        id: 4,
+        twTitle: `單元 4 · 實用工坊：修復、去背、合併與 GIF`,
+        enTitle: `Unit 4 · Everyday Utilities & Safe Repair`,
+        twSummary: `破圖或卡住的影片交給檔案修復另存搶救；去背、極速合併、轉 GIF 與外部開啟都在手邊（共 2 頁）。`,
+        enSummary: `Rescue broken images or stuttering clips safely as new files, remove backgrounds, merge videos, and make GIFs (2 pages).`,
+        twFiles: [`assets/comics/comic_tw_unit4_01.webp`, `assets/comics/comic_tw_unit4_02.webp`],
+        enFiles: [`assets/comics/comic_en_unit4_01.webp`, `assets/comics/comic_en_unit4_02.webp`],
+        panelsTw: [
+          `「糟糕！記憶卡裡有幾張半截破圖，還有播到一半就卡死的影片…」`,
+          `「交給『檔案修復』功能！自動搶救可用畫面與索引，並另存新檔不傷原檔。」`,
+          `「想把精采 4 秒轉成 GIF 傳群組，或快速去背做簡報圖，工坊裡通通有。」`,
+          `「兩段影片極速合併成一段，偶爾需要其他修圖軟體也能一鍵外部開啟！」`
+        ],
+        panelsEn: [
+          `"Uh-oh—half-loaded photos and a video that freezes halfway from an old card!"`,
+          `"Run Safe File Repair: recover playable frames and save a brand-new copy."`,
+          `"Need a 4-second GIF for chat or a quick background cutout for slides? Done."`,
+          `"Merge matching clips fast, or hand off to an external editor in one click."`
+        ]
+      },
+      {
+        id: 5,
+        twTitle: `單元 5 · 運動與空拍動態儀表板`,
+        enTitle: `Unit 5 · Sports & Drone Telemetry HUD`,
+        twSummary: `把 .srt / .gpx 飛行與騎乘文字紀錄變成動態儀表板，自由拖曳排版並合併 .m4a 現場錄音。`,
+        enSummary: `Turn .srt or .gpx logs into live speed and altitude gauges, drag widgets anywhere, and merge .m4a audio.`,
+        twFiles: [`assets/comics/comic_tw_unit5_01.webp`],
+        enFiles: [`assets/comics/comic_en_unit5_01.webp`],
+        panelsTw: [
+          `「空拍機和運動相機附的 .srt 文字檔，畫面上一堆座標數字好難看懂！」`,
+          `「iSeeU view 自動偵測同名 .srt，一秒變身科技感十足的浮空儀表板！」`,
+          `「進工坊還能套用模板、自由拖曳時速錶與海拔高度計，並縮放大小。」`,
+          `「再勾選合併同名 .m4a 現場收音，匯出後直接就是大片感十足的紀錄片！」`
+        ],
+        panelsEn: [
+          `"Drone and action-cam .srt logs look like messy raw numbers over my video!"`,
+          `"iSeeU view turns matching .srt files into a clean, live Telemetry HUD!"`,
+          `"Pick a template in Studio, drag speed and altitude widgets, and resize freely."`,
+          `"Check Merge .m4a Audio and export a finished, studio-grade .mp4 clip!"`
+        ]
+      }
+    ];
+
+    let currentLang = 'tw';
+    let currentFormatFilter = 'all';
+    let currentMaskStyle = 'pixel';
+    let currentMaskShape = 'round';
+    let currentHudMode = 'dashboard';
+    let currentComicIndex = 0;
+    let currentComicSubpage = 0;
+    let comicFallbackStage = 0;
+
+    function setLanguage(lang) {
+      currentLang = lang === 'en' ? 'en' : 'tw';
+      document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-Hant-TW';
+
+      const btnTw = document.getElementById('btn-lang-tw');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (btnTw) btnTw.classList.toggle('active', currentLang === 'tw');
+      if (btnEn) btnEn.classList.toggle('active', currentLang === 'en');
+
+      const dict = I18N[currentLang];
+      const nodes = document.querySelectorAll('[data-i18n]');
+      nodes.forEach(function(el) {
+        const key = el.getAttribute('data-i18n');
+        if (key && dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const htmlMap = [
+        ['hero-title', 'heroTitleHtml'],
+        ['sec1-title', 'sec1TitleHtml'],
+        ['sec2-title', 'sec2TitleHtml'],
+        ['sec3-title', 'sec3TitleHtml'],
+        ['sec4-title', 'sec4TitleHtml'],
+        ['sec5-title', 'sec5TitleHtml'],
+        ['sec6-title', 'sec6TitleHtml'],
+        ['sec7-title', 'sec7TitleHtml'],
+        ['sec8-title', 'sec8TitleHtml']
+      ];
+      htmlMap.forEach(function(pair) {
+        const target = document.getElementById(pair[0]);
+        if (target && dict[pair[1]]) {
+          target.innerHTML = dict[pair[1]];
+        }
+      });
+
+      const tplBox = document.getElementById('bug-template-text');
+      if (tplBox) tplBox.textContent = dict.bugTemplate;
+
+      const emailStatus = document.getElementById('email-copy-status');
+      if (emailStatus) emailStatus.textContent = '';
+      const tplStatus = document.getElementById('template-copy-status');
+      if (tplStatus) tplStatus.textContent = '';
+
+      renderFormatTable();
+      const scrubEl = document.getElementById('sim-scrub');
+      updateStudioSim(scrubEl ? scrubEl.value : 35);
+      renderTravelMap();
+      renderHudOverlay();
+      renderComicUnitList();
+      renderActiveComic();
+    }
+
+    function filterFormats(cat) {
+      currentFormatFilter = cat;
+      const ids = ['all', 'photo', 'media', 'doc'];
+      ids.forEach(function(id) {
+        const el = document.getElementById('fmt-' + id);
+        if (el) el.classList.toggle('active', id === cat);
+      });
+      renderFormatTable();
+    }
+
+    function renderFormatTable() {
+      const tbody = document.getElementById('format-table-body');
+      if (!tbody) return;
+      const rows = FORMAT_ROWS.filter(function(r) {
+        return currentFormatFilter === 'all' || r.cat === currentFormatFilter;
+      });
+      tbody.innerHTML = rows.map(function(r) {
+        const catText = currentLang === 'en' ? r.catEn : r.catTw;
+        const descText = currentLang === 'en' ? r.descEn : r.descTw;
+        return `<tr>
+          <td><strong>${catText}</strong></td>
+          <td class="ext-list">${r.ext}</td>
+          <td>${descText}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function setMaskStyle(style) {
+      currentMaskStyle = style;
+      ['pixel', 'blur', 'frost'].forEach(function(s) {
+        const btn = document.getElementById('mask-' + s);
+        if (btn) btn.classList.toggle('active', s === style);
+      });
+      const pixelGrid = document.getElementById('sim-pixel-grid-face');
+      const faceBox = document.getElementById('sim-mask-face-box');
+      const plateBox = document.getElementById('sim-mask-plate-box');
+      if (pixelGrid) {
+        pixelGrid.style.display = style === 'pixel' ? 'block' : 'none';
+      }
+      if (faceBox && plateBox) {
+        if (style === 'pixel') {
+          faceBox.setAttribute('fill', 'var(--mosaic-tile-a)');
+          plateBox.setAttribute('fill', 'var(--mosaic-tile-b)');
+        } else if (style === 'blur') {
+          faceBox.setAttribute('fill', 'var(--primary-container)');
+          plateBox.setAttribute('fill', 'var(--primary-container)');
+        } else {
+          faceBox.setAttribute('fill', 'var(--surface-container-low)');
+          plateBox.setAttribute('fill', 'var(--surface-container-low)');
+        }
+      }
+    }
+
+    function setMaskShape(shape) {
+      currentMaskShape = shape;
+      ['round', 'rect'].forEach(function(s) {
+        const btn = document.getElementById('shape-' + s);
+        if (btn) btn.classList.toggle('active', s === shape);
+      });
+      const faceBox = document.getElementById('sim-mask-face-box');
+      const plateBox = document.getElementById('sim-mask-plate-box');
+      if (faceBox) faceBox.setAttribute('rx', shape === 'round' ? '12' : '0');
+      if (plateBox) plateBox.setAttribute('rx', shape === 'round' ? '7' : '0');
+    }
+
+    function updateStudioSim(val) {
+      const pct = Math.max(0, Math.min(100, Number(val) || 0));
+      const sec = (pct / 100) * 12;
+      const person = document.getElementById('sim-person');
+      const car = document.getElementById('sim-car');
+      const readout = document.getElementById('sim-time-readout');
+      const playhead = document.getElementById('sim-playhead');
+      const badge = document.getElementById('sim-clip-badge');
+      const dict = I18N[currentLang];
+
+      if (person) {
+        const px = 80 + pct * 3.8;
+        const py = 140 + Math.sin(pct * 0.14) * 6;
+        person.setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)})`);
+      }
+      if (car) {
+        const cx = 460 - pct * 3.2;
+        car.setAttribute('transform', `translate(${cx.toFixed(1)}, 200)`);
+      }
+      if (readout) {
+        readout.textContent = `${sec.toFixed(1)}s / 12.0s`;
+      }
+      if (playhead) {
+        playhead.style.left = `calc(100px + (100% - 108px) * ${(pct / 100).toFixed(3)})`;
+      }
+      if (badge) {
+        badge.textContent = sec < 6 ? dict.clipA : dict.clipB;
+      }
+    }
+
+    function markImageFallback(frameId) {
+      const frame = document.getElementById(frameId);
+      if (frame) frame.classList.add('is-fallback');
+    }
+
+    function renderTravelMap() {
+      const slider = document.getElementById('map-day-slider');
+      const toggle = document.getElementById('toggle-trail');
+      const routeLayer = document.getElementById('map-route-layer');
+      const pinsLayer = document.getElementById('map-pins-layer');
+      const strip = document.getElementById('map-stops-strip');
+      const label = document.getElementById('map-range-label');
+      if (!slider || !toggle || !routeLayer || !pinsLayer || !strip) return;
+
+      const maxDay = Number(slider.value) || 5;
+      const showTrail = toggle.checked;
+      const visibleStops = TRAVEL_STOPS.filter(function(s) { return s.day <= maxDay; });
+
+      if (label) {
+        label.textContent = currentLang === 'en'
+          ? `Showing: Day 1 to Day ${maxDay} (${visibleStops.length} locations)`
+          : `顯示範圍：第 1 天 至 第 ${maxDay} 天（共 ${visibleStops.length} 個拍攝地點）`;
+      }
+
+      if (showTrail && visibleStops.length > 1) {
+        const pts = visibleStops.map(function(s) { return `${s.x},${s.y}`; }).join(' ');
+        routeLayer.innerHTML = `<polyline points="${pts}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" />`;
+      } else {
+        routeLayer.innerHTML = '';
+      }
+
+      pinsLayer.innerHTML = TRAVEL_STOPS.map(function(s) {
+        const active = s.day <= maxDay;
+        const opacity = active ? '1' : '0.28';
+        const fill = active ? 'var(--primary)' : 'var(--outline)';
+        const textFill = 'var(--on-primary)';
+        const title = currentLang === 'en' ? s.enName : s.twName;
+        return `<g opacity="${opacity}" style="cursor:pointer;" onclick="selectMapDay(${s.day})">
+          <circle cx="${s.x}" cy="${s.y}" r="14" fill="${fill}" stroke="var(--surface-container-low)" stroke-width="2" />
+          <text x="${s.x}" y="${s.y + 4}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="${textFill}">${s.day}</text>
+          <text x="${s.x}" y="${s.y - 20}" text-anchor="middle" font-size="11" font-family="var(--font-label)" fill="var(--on-surface)">${title.split('·')[1] || title}</text>
+        </g>`;
+      }).join('');
+
+      strip.innerHTML = TRAVEL_STOPS.map(function(s) {
+        const cls = s.day === maxDay ? 'stop-chip is-active' : (s.day < maxDay ? 'stop-chip' : 'stop-chip is-dimmed');
+        const name = currentLang === 'en' ? s.enName : s.twName;
+        const countText = currentLang === 'en' ? `${s.photos} photos` : `${s.photos} 張相片`;
+        return `<button type="button" class="${cls}" onclick="selectMapDay(${s.day})">
+          <div class="label" style="color:var(--primary);">${s.time} · ${countText}</div>
+          <div style="font-size:0.88rem; font-weight:500; color:var(--on-surface); margin-top:2px;">${name}</div>
+        </button>`;
+      }).join('');
+    }
+
+    function selectMapDay(day) {
+      const slider = document.getElementById('map-day-slider');
+      if (slider) {
+        slider.value = day;
+        renderTravelMap();
+      }
+    }
+
+    function setHudMode(mode) {
+      currentHudMode = mode;
+      ['dash', 'raw', 'off'].forEach(function(m) {
+        const full = m === 'dash' ? 'dashboard' : m;
+        const btn = document.getElementById('hud-' + m);
+        if (btn) btn.classList.toggle('active', full === mode);
+      });
+      renderHudOverlay();
+    }
+
+    function renderHudOverlay() {
+      const layer = document.getElementById('hud-overlay-layer');
+      if (!layer) return;
+
+      if (currentHudMode === 'off') {
+        layer.innerHTML = '';
+        return;
+      }
+
+      if (currentHudMode === 'raw') {
+        layer.innerHTML = `<div class="hud-raw-strip">
+          00:02:14,000 --> 00:02:15,000 | GPS (23.9738, 120.9820) | ALT 412.5m | SPD 38.4 km/h | ISO 200 | 1/500s | f/2.8
+        </div>`;
+        return;
+      }
+
+      const spdLabel = currentLang === 'en' ? `Speed` : `目前時速`;
+      const altLabel = currentLang === 'en' ? `Altitude` : `相對高度`;
+      const camLabel = currentLang === 'en' ? `Exposure` : `拍攝參數`;
+      const recLabel = currentLang === 'en' ? `Audio Track: .m4a Linked` : `現場收音：已連結同名 .m4a`;
+
+      layer.innerHTML = `
+        <div class="hud-cards-row">
+          <div class="hud-widget">
+            <div class="label">${spdLabel}</div>
+            <div style="font-family:var(--font-mono); font-weight:600; font-size:1.1rem; color:var(--primary);">38.4 km/h</div>
+          </div>
+          <div class="hud-widget">
+            <div class="label">${altLabel}</div>
+            <div style="font-family:var(--font-mono); font-weight:600; font-size:1.1rem; color:var(--secondary);">412.5 m</div>
+          </div>
+        </div>
+        <div class="hud-cards-row">
+          <div class="hud-widget">
+            <div class="label">${camLabel}</div>
+            <div style="font-family:var(--font-mono);">ISO 200 · 1/500s · f/2.8</div>
+          </div>
+          <div class="hud-widget">
+            <div class="label">${recLabel}</div>
+            <div style="font-family:var(--font-mono); color:var(--secondary);">23.9738 N, 120.9820 E</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderComicUnitList() {
+      const list = document.getElementById('comic-unit-list');
+      if (!list) return;
+      list.innerHTML = COMIC_UNITS.map(function(u, idx) {
+        const title = currentLang === 'en' ? u.enTitle : u.twTitle;
+        const summary = currentLang === 'en' ? u.enSummary : u.twSummary;
+        const files = currentLang === 'en' ? u.enFiles : u.twFiles;
+        const pageTag = files.length > 1
+          ? `<span class="tag-slate" style="margin-left:6px; font-size:0.72rem; padding:0.08rem 0.45rem;">${currentLang === 'en' ? files.length + ' pages' : files.length + ' 頁'}</span>`
+          : '';
+        const activeClass = idx === currentComicIndex ? 'comic-unit-btn active' : 'comic-unit-btn';
+        return `<button type="button" class="${activeClass}" onclick="selectComicUnit(${idx})">
+          <span class="unit-num">0${u.id}</span>
+          <div>
+            <div style="font-weight:600; font-size:0.95rem; color:var(--on-surface); display:flex; align-items:center; flex-wrap:wrap;">${title}${pageTag}</div>
+            <div style="font-size:0.84rem; color:var(--on-surface-variant); margin-top:2px;">${summary}</div>
+          </div>
+        </button>`;
+      }).join('');
+    }
+
+    function selectComicUnit(idx, subpageIdx) {
+      currentComicIndex = Math.max(0, Math.min(COMIC_UNITS.length - 1, idx));
+      const unit = COMIC_UNITS[currentComicIndex];
+      const files = currentLang === 'en' ? unit.enFiles : unit.twFiles;
+      currentComicSubpage = typeof subpageIdx === 'number'
+        ? Math.max(0, Math.min(files.length - 1, subpageIdx))
+        : 0;
+      renderComicUnitList();
+      renderActiveComic();
+    }
+
+    function setComicSubpage(subIdx) {
+      currentComicSubpage = subIdx;
+      renderActiveComic();
+    }
+
+    function stepComic(delta) {
+      const unit = COMIC_UNITS[currentComicIndex];
+      const files = currentLang === 'en' ? unit.enFiles : unit.twFiles;
+      if (delta > 0) {
+        if (currentComicSubpage + 1 < files.length) {
+          setComicSubpage(currentComicSubpage + 1);
+          return;
+        }
+        const nextIdx = (currentComicIndex + 1) % COMIC_UNITS.length;
+        selectComicUnit(nextIdx, 0);
+      } else {
+        if (currentComicSubpage > 0) {
+          setComicSubpage(currentComicSubpage - 1);
+          return;
+        }
+        const prevIdx = (currentComicIndex - 1 + COMIC_UNITS.length) % COMIC_UNITS.length;
+        const prevUnit = COMIC_UNITS[prevIdx];
+        const prevFiles = currentLang === 'en' ? prevUnit.enFiles : prevUnit.twFiles;
+        selectComicUnit(prevIdx, prevFiles.length - 1);
+      }
+    }
+
+    function renderActiveComic() {
+      const unit = COMIC_UNITS[currentComicIndex];
+      const kicker = document.getElementById('comic-unit-kicker');
+      const heading = document.getElementById('comic-unit-heading');
+      const caption = document.getElementById('comic-caption');
+      const img = document.getElementById('comic-img');
+      const stage = document.getElementById('comic-stage');
+      const badge = document.getElementById('comic-file-badge');
+      const subWrap = document.getElementById('comic-subpage-wrap');
+      const subBtn1 = document.getElementById('subpage-1');
+      const subBtn2 = document.getElementById('subpage-2');
+      const fallback = document.getElementById('comic-fallback');
+
+      const files = currentLang === 'en' ? unit.enFiles : unit.twFiles;
+      // Show multi-page selector whenever the unit has 2 pages (Units 3 & 4 in both TW & EN)
+      const hasTwoPages = files.length > 1;
+      if (subWrap) subWrap.style.display = hasTwoPages ? 'inline-flex' : 'none';
+      if (subBtn1) subBtn1.classList.toggle('active', currentComicSubpage === 0);
+      if (subBtn2) subBtn2.classList.toggle('active', currentComicSubpage === 1);
+
+      const chosenFile = hasTwoPages ? files[currentComicSubpage] : files[0];
+      comicFallbackStage = 0;
+
+      if (kicker) {
+        if (hasTwoPages) {
+          kicker.textContent = currentLang === 'en'
+            ? `Unit ${unit.id} / ${COMIC_UNITS.length} · Page ${currentComicSubpage + 1} / ${files.length}`
+            : `單元 ${unit.id} / ${COMIC_UNITS.length} · 第 ${currentComicSubpage + 1} / ${files.length} 頁`;
+        } else {
+          kicker.textContent = currentLang === 'en'
+            ? `Unit ${unit.id} / ${COMIC_UNITS.length}`
+            : `單元 ${unit.id} / ${COMIC_UNITS.length}`;
+        }
+      }
+      if (heading) {
+        heading.textContent = currentLang === 'en' ? unit.enTitle : unit.twTitle;
+      }
+      if (caption) {
+        caption.textContent = currentLang === 'en' ? unit.enSummary : unit.twSummary;
+      }
+      if (badge) {
+        badge.textContent = chosenFile;
+      }
+
+      if (stage) stage.classList.remove('is-fallback');
+      if (img) {
+        img.alt = currentLang === 'en' ? unit.enTitle : unit.twTitle;
+        img.src = chosenFile;
+      }
+
+      if (fallback) {
+        const panels = currentLang === 'en' ? unit.panelsEn : unit.panelsTw;
+        const unitLabel = currentLang === 'en' ? unit.enTitle : unit.twTitle;
+        fallback.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:var(--hairline); padding-bottom:var(--space-xs);">
+            <span style="font-weight:600; font-size:0.86rem; color:var(--primary);">${unitLabel}</span>
+            <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--on-surface-variant);">${chosenFile}</span>
+          </div>
+          <div class="comic-panels-grid">
+            ${panels.map(function(line, pIdx) {
+              return `<div class="comic-cell">
+                <span class="label" style="font-family:var(--font-mono); font-size:0.72rem;">#${pIdx + 1}</span>
+                <svg viewBox="0 0 120 56" width="100%" height="56" aria-hidden="true">
+                  <rect x="6" y="6" width="108" height="44" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                  <circle cx="28" cy="28" r="11" fill="${pIdx % 2 === 0 ? 'var(--primary-container)' : 'var(--surface-container)'}" stroke="var(--primary)" />
+                  <rect x="48" y="18" width="54" height="8" rx="3" fill="var(--surface-container-high)" />
+                  <rect x="48" y="31" width="38" height="7" rx="3" fill="var(--outline)" />
+                </svg>
+                <div class="comic-bubble">${line}</div>
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="label" style="text-align:center; font-size:0.74rem;">
+            ${currentLang === 'en' ? 'Interactive comic storyboard preview (auto-loads .webp on GitHub Pages)' : '互動漫畫分鏡預覽（部署於 GitHub Pages 時將自動顯示原圖 .webp）'}
+          </div>
+        `;
+      }
+    }
+
+    function handleComicImageError() {
+      const stage = document.getElementById('comic-stage');
+      if (stage) stage.classList.add('is-fallback');
+    }
+
+    function copyTextToClipboard(text, statusId, msgKey) {
+      const statusEl = document.getElementById(statusId);
+      const dict = I18N[currentLang];
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (statusEl) statusEl.textContent = dict[msgKey];
+        }).catch(function() {
+          fallbackCopy(text, statusEl, dict[msgKey]);
+        });
+      } else {
+        fallbackCopy(text, statusEl, dict[msgKey]);
+      }
+    }
+
+    function fallbackCopy(text, statusEl, successMsg) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'absolute';
+      area.style.left = '-9999px';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        if (statusEl) statusEl.textContent = successMsg;
+      } catch (e) {
+        if (statusEl) statusEl.textContent = text;
+      }
+      document.body.removeChild(area);
+    }
+
+    function copyEmailAddress() {
+      copyTextToClipboard(`iamtwfjp@gmail.com`, 'email-copy-status', 'copiedEmail');
+    }
+
+    function copyBugTemplate() {
+      const text = I18N[currentLang].bugTemplate;
+      copyTextToClipboard(text, 'template-copy-status', 'copiedTemplate');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setLanguage('tw');
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

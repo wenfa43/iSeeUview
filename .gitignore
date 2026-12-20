@@ -1,0 +1,13 @@
+# Release binaries (upload via GitHub Releases, max 2 GB per asset; keep out of Git 100 MB limit)
+releases/
+*.zip
+*.7z
+*.exe
+*.dll
+*.onnx
+*.log
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
