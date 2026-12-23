@@ -23,7 +23,7 @@
 
 ## 繁體中文
 
-### ✨ 功能亮點（`v1.0.0-beta.1`）
+### ✨ 功能亮點（`v1.0.0-beta.2`）
 
 * **極速多格式瀏覽**：支援 30+ 常見格式（JPG / PNG / WebP / HEIC / SVG / HDR / 相機 RAW / MP4 / MOV / MKV / MTS / MP3 / M4A / 加密 PDF / SRT / GPX / KML），免裝額外解碼器。
 * **獨立視窗多軌剪輯工坊（Media Studio）**：支援 A/B 無縫預載換段、0.25x–4x 調速、轉場特效、`.srt` 字幕、背景配樂、GIF 動態浮水印與子母畫面（PiP）。
@@ -54,7 +54,7 @@
 
 ## English
 
-### ✨ Highlights (`v1.0.0-beta.1`)
+### ✨ Highlights (`v1.0.0-beta.2`)
 
 * **Fast Multi-Format Browsing**: Preview 30+ formats (JPG, PNG, WebP, HEIC, SVG, HDR, camera RAW, MP4, MOV, MKV, MTS, MP3, M4A, password-protected PDF, SRT, GPX, KML) in one calm window without extra codecs.
 * **Standalone Multi-Track Media Studio**: Edit on a dedicated window with A/B seamless pre-roll playback, 0.25x–4x speed control, transitions, `.srt` subtitles, background music, animated GIF watermarks, and picture-in-picture (PiP).
