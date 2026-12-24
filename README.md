@@ -50,6 +50,9 @@
 2. 解壓縮至任意資料夾（無須安裝 Python、FFmpeg 或 ExifTool）。
 3. 直接雙擊 **`iSeeU_view.exe`** 即可使用。
 
+> **💡 首次執行 Windows SmartScreen 提醒：**  
+> 本公開測試版屬獨立開發、尚未購買商業程式碼簽章，從網路下載解壓後 Windows 可能跳出「Windows 已保護您的電腦」藍色提醒（非病毒，後端已採 PSF 官方簽章且 VirusTotal 0/69）。請點 **「其他資訊」→「仍要執行」** 即可正常開啟（僅首次需確認）；亦可於解壓縮前對 `.zip` 按右鍵 →「內容」→ 勾選 **「解除封鎖 (Unblock)」** 套用後再解壓。
+
 ---
 
 ## English
@@ -80,6 +83,9 @@
 1. Download the latest `iSeeU_view_v*_Portable.zip` from **[GitHub Releases (Latest)](https://github.com/wenfa43/iSeeUview/releases/latest)**.
 2. Unzip to any folder (no Python, FFmpeg, or ExifTool installation required).
 3. Double-click **`iSeeU_view.exe`** to launch.
+
+> **💡 Windows SmartScreen First-Run Tip:**  
+> Because this indie public beta does not yet include a commercial code-signing certificate, Windows SmartScreen may show a **"Windows protected your PC"** blue notice on first launch (safe; VirusTotal 0/69 with an officially PSF-signed Python runtime). Click **"More info" → "Run anyway"** once, or right-click the downloaded `.zip` → **Properties** → check **"Unblock"** before extracting.
 
 ---
 
