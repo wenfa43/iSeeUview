@@ -9,28 +9,30 @@
     <a href="#繁體中文">繁體中文</a> · <a href="#english">English</a>
   </p>
   <p>
-    <a href="https://wenfa43.github.io/iSeeUview/"><strong>📖 進入完整介紹網頁與 5 單元漫畫導覽 / Interactive Guide &amp; Comics</strong></a><br/>
+    <a href="https://wenfa43.github.io/iSeeUview/"><strong>📖 進入完整介紹網頁與功能漫畫導覽 / Interactive Guide &amp; Comics</strong></a><br/>
     <a href="https://github.com/wenfa43/iSeeUview/releases/latest"><strong>⬇️ 下載最新免安裝綠色版 (ZIP) / Download Latest Portable Beta</strong></a> ·
+    <a href="https://www.youtube.com/channel/UCu2MW24186QJ841juuIqpUg"><strong>▶️ YouTube 操作影片 / YouTube Demos</strong></a> ·
     <a href="https://myservercloud.tw"><strong>🌐 官方網站 / Website (myservercloud.tw)</strong></a>
   </p>
 </div>
 
 > **💡 首次造訪指引 / First-time Visitors:**  
-> 想要用輕鬆的**互動示範與 5 單元漫畫**快速認識所有功能（無須登入 GitHub），請直接點開 👉 **[https://wenfa43.github.io/iSeeUview/](https://wenfa43.github.io/iSeeUview/)**（右上角可一鍵切換 **繁體中文 / English**）。  
-> Looking for an interactive walkthrough &amp; 5-unit comic guide (no GitHub account required)? Visit 👉 **[https://wenfa43.github.io/iSeeUview/](https://wenfa43.github.io/iSeeUview/)** and click **English** in the top-right corner!
+> 想要用輕鬆的**互動示範與功能漫畫**快速認識所有功能（無須登入 GitHub），請直接點開 👉 **[https://wenfa43.github.io/iSeeUview/](https://wenfa43.github.io/iSeeUview/)**（右上角可一鍵切換 **繁體中文 / English**）。  
+> Looking for an interactive walkthrough &amp; comic guide (no GitHub account required)? Visit 👉 **[https://wenfa43.github.io/iSeeUview/](https://wenfa43.github.io/iSeeUview/)** and click **English** in the top-right corner!
 
 ---
 
 ## 繁體中文
 
-### ✨ 功能亮點（`v1.0.0-beta.2`）
+### ✨ 功能亮點（`v1.1.0-beta.1`）
 
-* **極速多格式瀏覽**：支援 30+ 常見格式（JPG / PNG / WebP / HEIC / SVG / HDR / 相機 RAW / MP4 / MOV / MKV / MTS / MP3 / M4A / 加密 PDF / SRT / GPX / KML），免裝額外解碼器。
-* **獨立視窗多軌剪輯工坊（Media Studio）**：支援 A/B 無縫預載換段、0.25x–4x 調速、轉場特效、`.srt` 字幕、背景配樂、GIF 動態浮水印與子母畫面（PiP）。
-* **智慧隱私遮罩與自動人臉保護**：一鍵偵測人臉並支援「鎖定主角、其餘路人自動打碼」，亦可手動框選車牌、螢幕、證件進行自動追蹤與接續追蹤（馬賽克／高斯模糊／毛玻璃）。
+* **極速多格式瀏覽**：支援 30+ 常見格式（JPG / PNG / WebP / HEIC / SVG / HDR / 相機 RAW / MP4 / MOV / MKV / MTS / MP3 / M4A / 加密 PDF / SRT / GPX / KML），免裝額外解碼器；並針對老舊 Intel / NVIDIA 顯卡優化縮圖紋理記憶體。
+* **獨立視窗多軌剪輯工坊（Media Studio）**：視訊軌支援連續縮圖膠片條、本機 Windows 字體挑選、A/B 無縫預載換段、氣氛濾鏡調色、9:16 模糊背景、`.srt` 字幕、背景配樂、GIF 動態浮水印與子母畫面（PiP）。
+* **教學解說與智慧隱私保護**：支援動態標記（框線／圓圈／箭頭／打勾／打叉）、局部放大聚焦運鏡（Focus Zoom）、定格畫面＋柔邊聚光燈；人臉偵測與物體追蹤遮罩支援馬賽克、模糊、毛玻璃與貼圖貼臉（內建 5 款＋自選透明圖）。
+* **照片修圖與人像美顏**：獨立視窗支援 6 大電影氣氛濾鏡、曝光調色與柔膚提亮美顏，並提供按住／左右分割原圖對比與參數預設記憶。
 * **地圖足跡與 3D 巡航動畫**：支援包含子資料夾掃描、可調速旅行足跡播放（0.1s–10s），以及匯入 `.gpx` / `.kml` / 空拍 `.srt` 軌跡與 GPS 照片生成 16:9 / 9:16 3D 飛越短片。
-* **AI 透明去背與日常工具**：離線一鍵照片透明 PNG 去背、短影片去背轉透明動態 GIF（輕量模型首次使用按需下載）、極速無損合併、批次更名轉檔、損壞檔案修復與密碼 PDF 閱讀。
-* **運動與空拍浮空儀表板**：自動解析同名 `.srt` / `.gpx` 顯示即時時速、海拔與曝光參數，並可自由排版合併 `.m4a` 音軌匯出。
+* **損壞檔案智慧修復 2.0 與日常工具**：修前體檢診斷（全零／亂碼／副檔名錯植）、截斷 GIF/JPG/PDF 搶救、RAW 內嵌預覽提取與無 `moov` 參考樣片深度救援；另含 AI 透明去背（相片＋動圖）、極速合併、批次更名轉檔與密碼 PDF 閱讀。
+* **運動與空拍浮空儀表板**：自動解析同名 `.srt` / `.gpx` 顯示即時時速、海拔與曝光參數，支援畫布直接拖曳定位並合併 `.m4a` 音軌匯出。
 * **8 國介面語系與 100% 本機離線隱私**：內建繁體中文、簡體中文、English、日本語、한국어、Deutsch、Español、Français；所有檔案處理皆在本機完成，絕不上傳雲端。
 
 ### 💻 建議電腦執行環境
@@ -57,14 +59,15 @@
 
 ## English
 
-### ✨ Highlights (`v1.0.0-beta.2`)
+### ✨ Highlights (`v1.1.0-beta.1`)
 
-* **Fast Multi-Format Browsing**: Preview 30+ formats (JPG, PNG, WebP, HEIC, SVG, HDR, camera RAW, MP4, MOV, MKV, MTS, MP3, M4A, password-protected PDF, SRT, GPX, KML) in one calm window without extra codecs.
-* **Standalone Multi-Track Media Studio**: Edit on a dedicated window with A/B seamless pre-roll playback, 0.25x–4x speed control, transitions, `.srt` subtitles, background music, animated GIF watermarks, and picture-in-picture (PiP).
-* **Smart Privacy Masks & Auto Face Protection**: Automatically detect faces to blur passersby while keeping main subjects sharp, or manually box moving license plates, screens, and documents with forward-continuation tracking (Pixelate, Gaussian Blur, Frosted Glass).
+* **Fast Multi-Format Browsing**: Preview 30+ formats (JPG, PNG, WebP, HEIC, SVG, HDR, camera RAW, MP4, MOV, MKV, MTS, MP3, M4A, password-protected PDF, SRT, GPX, KML) with optimized thumbnail GPU memory for older Intel/NVIDIA drivers.
+* **Standalone Multi-Track Media Studio**: Continuous filmstrip thumbnails, local Windows font picker, A/B seamless pre-roll, mood color grading, 9:16 blurred background, `.srt` subtitles, music, animated GIF watermarks, and picture-in-picture (PiP).
+* **Creator Callouts & Smart Privacy Masks**: Vector callouts (rect, circle, arrow, check, cross), smoothstep Focus Zoom, Freeze Frame + feathered Spotlight, plus auto face/object-tracking masks in Pixelate, Gaussian, Frosted, and built-in/custom Sticker styles.
+* **Photo Retouch & Portrait Beauty**: Dedicated window with 6 mood presets, exposure/color sliders, skin smoothing & brightening, split/hold original comparison, and saved defaults.
 * **Travel Footprint Map & 3D Route Flyover**: Scan folders & subfolders on an interactive map with adjustable trail playback speed (0.1s–10s), or turn `.gpx` / `.kml` / drone `.srt` tracks plus GPS photo stops into 16:9 or 9:16 3D aerial recap videos.
-* **Offline AI Background Removal & Everyday Tools**: Remove photo backgrounds into transparent PNGs or export short clips as transparent animated GIFs (lightweight AI models download on demand on first use), plus lossless Fast Merge, batch rename/convert, safe file repair, and password PDF viewing.
-* **Sports & Drone Telemetry HUD**: Pair matching `.srt` or `.gpx` logs to display live speed, altitude, and exposure gauges, customize layouts, and merge `.m4a` voice recordings on export.
+* **Smart File Repair 2.0 & Everyday Tools**: Pre-repair diagnostics (all-zero / high-entropy / extension mismatch), truncated GIF/JPG/PDF rescue, RAW embedded JPEG extraction, and reference-guided `moov`-less MP4 recovery—plus offline AI background removal, Fast Merge, batch rename/convert, and password PDF viewing.
+* **Sports & Drone Telemetry HUD**: Pair matching `.srt` or `.gpx` logs to display live speed, altitude, and exposure gauges, drag widgets directly on canvas, and merge `.m4a` voice recordings on export.
 * **8 UI Languages & 100% Local Privacy**: Built-in Traditional/Simplified Chinese, English, Japanese, Korean, German, Spanish, and French. All processing stays offline on your own PC.
 
 ### 💻 System Requirements (Windows x64 Portable)
