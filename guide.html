@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iSeeU view — 功能使用說明書（快速上手指南）</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <meta name="description" content="iSeeU view 完整功能使用說明書：影像修圖美顏、AI 去背、多軌剪輯、隱私遮罩追蹤、動態標記、聚焦放大、定格聚光燈、極速合併、地圖足跡、3D 巡航與壞檔修復。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #eef1ef;
+      --surface: #f7f9f8;
+      --surface-alt: #e2ebe2;
+      --on-surface: #252b2e;
+      --on-surface-variant: #556065;
+      --outline: #c5ceca;
+      --outline-variant: #d9e0dc;
+      --primary: #3b5b70;
+      --primary-hover: #2f4b5d;
+      --on-primary: #f7f9f8;
+      --primary-container: #dfe8ee;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans TC', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.72;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline-variant);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 4.5rem;
+      max-height: calc(100vh - 5.5rem);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 0.6rem;
+      padding: 1rem 0.85rem;
+    }
+    .sidebar-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      padding: 0 0.5rem 0.5rem;
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: 0.5rem;
+    }
+    .toc-link {
+      display: block;
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      border-radius: 0.35rem;
+      padding: 0.32rem 0.5rem;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      transition: background 120ms ease, color 120ms ease;
+    }
+    .toc-link:hover {
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+    .toc-h2 {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-top: 0.45rem;
+    }
+    .toc-h3 {
+      padding-left: 1.05rem;
+      font-size: 0.83rem;
+    }
+    .content-card {
+      background: var(--surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: 0.75rem;
+      padding: 2rem 2.25rem;
+      min-width: 0;
+    }
+    .hero-banner {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .hero-banner h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+    h2 {
+      margin: 2.25rem 0 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--primary-container);
+      font-size: 1.4rem;
+      color: var(--primary);
+      scroll-margin-top: 5rem;
+    }
+    h3 {
+      margin: 1.65rem 0 0.65rem;
+      font-size: 1.14rem;
+      color: var(--on-surface);
+      scroll-margin-top: 5rem;
+    }
+    p { margin: 0.75rem 0; }
+    ul, ol {
+      margin: 0.5rem 0 0.85rem;
+      padding-left: 1.45rem;
+    }
+    li { margin: 0.35rem 0; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: 0.25rem;
+      padding: 0.1rem 0.35rem;
+    }
+    blockquote.callout {
+      margin: 1rem 0 1.4rem;
+      padding: 0.95rem 1.15rem;
+      background: var(--primary-container);
+      border-left: 4px solid var(--primary);
+      border-radius: 0.4rem;
+      color: var(--on-surface);
+    }
+    hr {
+      border: none;
+      border-top: 1px solid var(--outline-variant);
+      margin: 2rem 0;
+    }
+    .guide-fig {
+      margin: 1.1rem 0 1.45rem;
+      padding: 0.65rem;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: 0.55rem;
+      text-align: center;
+    }
+    .guide-fig img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.35rem;
+      cursor: zoom-in;
+      display: block;
+      margin: 0 auto;
+    }
+    .guide-fig figcaption {
+      margin-top: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th, td {
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--outline-variant);
+      text-align: left;
+    }
+    th {
+      background: var(--primary-container);
+      font-weight: 600;
+    }
+    .back-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 45;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 26, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 0.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
+      .content-card {
+        padding: 1.35rem 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="iSeeU view">
+        <span>iSeeU view 使用說明書</span>
+      </a>
+      <div class="top-actions">
+        <a class="btn" href="index.html">← 返回產品介紹頁</a>
+        <a class="btn" href="https://www.youtube.com/channel/UCu2MW24186QJ841juuIqpUg" target="_blank" rel="noopener">YouTube 教學</a>
+        <a class="btn btn-primary" href="https://github.com/wenfa43/iSeeUview/releases/latest" target="_blank" rel="noopener">下載最新測試版</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="章節目錄">
+      <div class="sidebar-title">快速目錄（點擊跳轉）</div>
+      <a class="toc-link toc-h3" href="#30-秒快速認識介面">30 秒快速認識介面</a>
+          <a class="toc-link toc-h2" href="#一影像選單功能修圖美顏去背轉檔">一、「影像」選單功能（修圖、美顏、去背、轉檔）</a>
+          <a class="toc-link toc-h3" href="#1.-照片修圖與美顏工坊">1. 照片修圖與美顏工坊</a>
+          <a class="toc-link toc-h3" href="#2.-ai-一鍵去背透明背景">2. AI 一鍵去背（透明背景）</a>
+          <a class="toc-link toc-h3" href="#3.-圖片編輯裁切加字塗鴉">3. 圖片編輯（裁切／加字／塗鴉）</a>
+          <a class="toc-link toc-h3" href="#4.-旋轉與鏡像調整尺寸批次轉檔列印">4. 旋轉與鏡像、調整尺寸、批次轉檔、列印</a>
+          <a class="toc-link toc-h2" href="#二工坊選單功能剪輯馬賽克地圖儀表板">二、「工坊」選單功能（剪輯、馬賽克、地圖、儀表板）</a>
+          <a class="toc-link toc-h3" href="#1.-多軌剪輯獨立大視窗">1. 多軌剪輯（獨立大視窗）</a>
+          <a class="toc-link toc-h3" href="#2.-極速合併">2. 極速合併</a>
+          <a class="toc-link toc-h3" href="#3.-影片裁切轉存-gif">3. 影片裁切／轉存 GIF</a>
+          <a class="toc-link toc-h3" href="#4.-擷取目前影格為照片">4. 擷取目前影格為照片</a>
+          <a class="toc-link toc-h3" href="#5.-地圖軌跡模式-3d-巡航動畫">5. 地圖軌跡模式 ＆ 3D 巡航動畫</a>
+          <a class="toc-link toc-h3" href="#6.-浮空儀表板-hud-編輯器">6. 浮空儀表板 HUD 編輯器</a>
+          <a class="toc-link toc-h2" href="#三工具選單功能修復壞檔隱私清理屬性與外部開啟">三、「工具」選單功能（修復壞檔、隱私清理、屬性與外部開啟）</a>
+          <a class="toc-link toc-h3" href="#1.-損壞檔案智慧修復">1. 損壞檔案智慧修復</a>
+          <a class="toc-link toc-h3" href="#2.-清除-gps-座標資訊-清除所有-exif-拍攝資訊">2. 清除 GPS 座標資訊 ／ 清除所有 EXIF 拍攝資訊</a>
+          <a class="toc-link toc-h3" href="#3.-檔案屬性與詳細資訊">3. 檔案屬性與詳細資訊</a>
+          <a class="toc-link toc-h3" href="#4.-外部編輯播放">4. 外部編輯／播放</a>
+          <a class="toc-link toc-h2" href="#四實用快捷鍵與官方資源">四、實用快捷鍵與官方資源</a>
+    </aside>
+
+    <main class="content-card">
+      <div class="hero-banner">
+        <h1>iSeeU view 使用說明書（快速上手指南）</h1>
+        <p class="hero-sub">點擊任何說明截圖即可放大檢視細節 · 支援 Windows 10 / 11 免安裝離線運行</p>
+      </div>
+      <blockquote class="callout"><strong>快速導覽 iSeeU view：</strong><br>免安裝、全離線的 Windows 看圖與影音工坊。平常拿來看照片、看影片、讀加密 PDF；需要修圖美顏、剪片打馬賽克、做旅遊地圖短片或搶救壞檔時，直接從上方選單一鍵開啟，而且<strong>所有輸出都一律「另存新檔」，絕對不會弄壞您的原始檔案</strong>。</blockquote>
+        <figure class="guide-fig"><img src="assets/iSeeUview_main_preview_01.webp" alt="主畫面預覽（一）" loading="lazy"><figcaption>主畫面預覽（一）</figcaption></figure>
+        <figure class="guide-fig"><img src="assets/iSeeUview_main_preview_02.webp" alt="主畫面預覽（二）" loading="lazy"><figcaption>主畫面預覽（二）</figcaption></figure>
+        <h3 id="30-秒快速認識介面">30 秒快速認識介面</h3>
+        <ul>
+<li><strong>左邊</strong>：資料夾樹（選資料夾），下方有預覽區（看選中檔案與拍攝資訊）。</li>
+<li><strong>右邊</strong>：縮圖牆（滾輪縮放大小；<strong>滑鼠連點兩下</strong>可進入全螢幕看大圖／播影片）。</li>
+<li><strong>右鍵選單</strong>：對著照片或影片按右鍵，就能直接呼叫常用的修圖、剪輯、去背或修復工具。</li>
+<li><strong>語言與外觀</strong>：點上方 <strong>設定 → 介面語系 / 背景主題</strong>，支援 8 國語言與深／淺色主題即時切換。</li>
+</ul>
+        <hr>
+        <h2 id="一影像選單功能修圖美顏去背轉檔">一、「影像」選單功能（修圖、美顏、去背、轉檔）</h2>
+        <h3 id="1.-照片修圖與美顏工坊">1. 照片修圖與美顏工坊</h3>
+        <p>讓普通生活照一秒變質感大片，支援獨立調整視窗大小與滑鼠滾輪放大檢視細節。</p>
+        <ul>
+<li><strong>怎麼用：</strong>
+<ol>
+<li>選一張照片 → 點上方 <strong>影像 → 照片修圖與美顏工坊</strong>（或工具列調色盤圖示）。</li>
+<li>右側挑選 <strong>6 種氣氛濾鏡</strong>（例如日系清新、電影青橙、夜景增亮），再用滑桿微調亮度、對比與飽和度。</li>
+<li>需要人像美化時，調整 <strong>柔膚美顏</strong> 與 <strong>臉部提亮</strong> 滑桿（可自動保留五官清晰度，不會整張臉糊掉）。</li>
+<li><strong>比對前後差異</strong>：按住 <strong>「按住對比原圖」</strong> 或開啟 <strong>「左右分割對比」</strong>，滑動中間線即時比較修圖前後。</li>
+<li>調出喜歡的風格後，可點 <strong>「儲存為預設值」</strong> 下次直接套用；最後點 <strong>「另存新檔」</strong> 存成新照片。</li>
+</ol></li>
+</ul>
+        <figure class="guide-fig"><img src="assets/retouch_beauty_01.webp" alt="照片修圖與人像美顏" loading="lazy"><figcaption>照片修圖與人像美顏</figcaption></figure>
+        <figure class="guide-fig"><img src="assets/retouch_beauty_02.webp" alt="左右分割對比原圖" loading="lazy"><figcaption>左右分割對比原圖</figcaption></figure>
+        <h3 id="2.-ai-一鍵去背透明背景">2. AI 一鍵去背（透明背景）</h3>
+        <p>把照片裡的人物、商品或寵物自動去背，存成透明背景的 PNG 圖檔（做簡報、貼圖或合成超方便）。</p>
+        <ul>
+<li><strong>怎麼用：</strong>
+<ol>
+<li>選取照片 → 點 <strong>影像 → AI 一鍵去背</strong>。</li>
+<li>如果是第一次使用，程式會詢問並自動下載一次輕量級模型（之後就全程離線使用，不需連網）。</li>
+<li>幾秒後自動產生去背好的 <code>_nobg.png</code> 新檔案。</li>
+</ol>
+<ul>
+<li><em>小提醒</em>：短影片也可以透過相同流程去背，匯出成透明背景的動態 GIF。</li>
+</ul></li>
+</ul>
+        <h3 id="3.-圖片編輯裁切加字塗鴉">3. 圖片編輯（裁切／加字／塗鴉）</h3>
+        <ul>
+<li><strong>怎麼用：</strong> 選一張照片 → <strong>影像 → 圖片編輯</strong> → 可自由框選裁切比例、加上文字浮水印或手繪塗鴉標註，完成後另存新檔。</li>
+</ul>
+        <h3 id="4.-旋轉與鏡像調整尺寸批次轉檔列印">4. 旋轉與鏡像、調整尺寸、批次轉檔、列印</h3>
+        <ul>
+<li><strong>旋轉與鏡像</strong>：照片想直、橫式互換？選取一張或多張照片 → <strong>影像 → 旋轉與鏡像</strong>，立即向左／向右轉 90° 或左右翻轉。</li>
+<li><strong>調整圖片尺寸</strong>：想把大照片縮小再寄信或傳 LINE？點 <strong>影像 → 調整圖片尺寸</strong>，選常用尺寸或自訂寬高即可。</li>
+<li><strong>批次轉檔／壓縮</strong>：一次選取多張照片 → <strong>影像 → 批次轉檔 / 壓縮</strong>，可整批轉成 JPG / PNG / WebP 並調整畫質體積。</li>
+<li><strong>列印相片</strong>：選好照片 → <strong>影像 → 列印相片</strong>，直接送交印表機印出。</li>
+</ul>
+        <hr>
+        <h2 id="二工坊選單功能剪輯馬賽克地圖儀表板">二、「工坊」選單功能（剪輯、馬賽克、地圖、儀表板）</h2>
+        <h3 id="1.-多軌剪輯獨立大視窗">1. 多軌剪輯（獨立大視窗）</h3>
+        <p>想把幾段影片、照片串成一支完整短片，加上字幕、配樂、馬賽克與重點放大效果，都在這裡完成！</p>
+        <figure class="guide-fig"><img src="assets/iSeeUview_Media_Studio_01.webp" alt="多軌剪輯工作區" loading="lazy"><figcaption>多軌剪輯工作區</figcaption></figure>
+        <figure class="guide-fig"><img src="assets/iSeeUview_Media_Studio_02.webp" alt="隱私遮罩與字幕調整" loading="lazy"><figcaption>隱私遮罩與字幕調整</figcaption></figure>
+        <ul>
+<li><strong>基本剪輯怎麼用：</strong>
+<ol>
+<li>選取要剪輯的影片或照片 → 點 <strong>工坊 → 多軌剪輯</strong>（也可以先開工坊再點左上角 <strong>「加入素材」</strong>）。</li>
+<li><strong>時間軸操作</strong>：下方視訊軌會顯示連續縮圖（膠片條），點一下時間軸任意位置就能把播放指針跳過去；選取片段後可點 <strong>「分割」</strong> 剪開、<strong>「刪除」</strong> 去掉不要的片段，或點 <strong>「速度」</strong> 調整 <code>0.25x ~ 4.0x</code> 倍速。</li>
+<li><strong>風格與畫布</strong>：右側可挑選 <strong>專案輸出規格</strong>（支援直式短影音 <code>9:16</code> 搭配 <strong>模糊背景</strong>、或依原比例輸出），並為個別片段加上氣氛濾鏡或轉場效果。</li>
+<li><strong>字幕、配樂與浮水印</strong>：在左上角分頁切換新增字幕（支援挑選電腦裡已安裝的 Windows 中文字體、或直接匯入 <code>.srt</code> 字幕檔）、背景音樂與圖片／GIF 浮水印，拖拉擺放到想要的位置。</li>
+<li><strong>儲存專案</strong>：還沒剪完沒關係，點右上角 <strong>「儲存專案」</strong> 會存成 <code>.iseeu_proj</code> 檔；下次在主畫面看到專案檔<strong>連點兩下</strong>就能接續剪輯！</li>
+</ol></li>
+<li><strong>【重點教學 A】隱私遮罩與自動人臉保護（馬賽克／貼圖遮臉）</strong></li>
+</ul>
+        <figure class="guide-fig"><img src="assets/guide_privacy_mask.webp" alt="隱私遮罩操作圖解" loading="lazy"><figcaption>隱私遮罩操作圖解</figcaption></figure>
+        <ol>
+<li><strong>建立遮罩（上圖 ①）</strong>：切換到左上角 <strong>「隱私」</strong> 分頁，有兩種方式可選：
+<ul>
+<li><strong>自動偵測人臉／主角保護（適合街拍、Vlog）</strong>：設定掃描區間 → 點 <strong>「自動偵測人臉 / 主角保護」</strong>，系統會把畫面出現過的人臉列成人物軌。如果您是主角，只要<strong>點擊主角設為保護／取消打碼</strong>，其餘路人就會全程自動打碼！</li>
+<li><strong>新增隱私遮罩（適合車牌、螢幕、證件或單一路人）</strong>：把時間軸播放指針移到目標出現的位置 → 點 <strong>「+ 新增隱私遮罩」</strong>。</li>
+</ul></li>
+<li><strong>框住目標與調整出現時間（上圖 ② ③）</strong>：
+<ul>
+<li>在預覽畫面上<strong>拖曳橘色方框</strong>移到臉部或車牌上，拉動四邊或右下角調整大小（上圖 ②）。</li>
+<li>下方時間軸的 <strong>隱私遮罩軌（上圖 ③）</strong> 可左右拖移位置，並拉動左右兩端調整「這組遮罩要持續多久」。</li>
+</ul></li>
+<li><strong>挑選遮罩樣式（上圖 ④）</strong>：右側可選 <strong>像素馬賽克</strong>、<strong>高斯模糊</strong>、<strong>毛玻璃霧化</strong>，或第 4 種 <strong>貼圖</strong>（內建微笑、墨鏡、貓咪、星星、愛心 5 款，也可點 <strong>「自選圖片」</strong> 套用您自己的 PNG 透明圖檔），下方還能微調遮罩大小縮放。</li>
+<li><strong>讓遮罩跟著移動（上圖 ⑤，兩種方法怎麼選？）</strong>：
+<ul>
+<li><strong>方法 1｜自動追蹤目標（推薦給移動中的人臉／車牌）</strong>：
+<ol>
+<li>先把播放指針停在「遮罩已經對準目標」的那一秒（框好目標大小）。</li>
+<li>在右側選擇追蹤模式：<strong>精準 (CSRT)</strong>（預設，移動中或轉頭較穩）或 <strong>極速 (KCF)</strong>（速度較快）。</li>
+<li>建議保持勾選 <strong>「跳鏡／跟丟自動煞車」</strong>（切換鏡頭或目標被擋住時會自動停下來，避免馬賽克亂飄）。若目標早在這之前就已出現，可勾選 <strong>「含往前雙向追蹤」</strong>。</li>
+<li>點擊橘色 <strong>「CSRT 自動追蹤目標」</strong>，程式就會自動從現在這秒往後追完整段遮罩時間！</li>
+</ol></li>
+<li><strong>方法 2｜動態關鍵影格（適合手動微調、跨鏡頭接續）</strong>：
+<ul>
+<li>當目標移動比較簡單，或自動追蹤在某個鏡頭煞車停住時，只要把播放指針移到新位置、<strong>直接在畫面上把遮罩拖到目標新位置</strong>，系統就會自動記住該時間點的位置（也可以按右側 <strong>「設為關鍵影格」</strong> 手動補點），兩點之間會自動平滑移動過去！</li>
+<li>若想把整組遮罩變回固定不動，點 <strong>「重置為靜態」</strong> 即可。</li>
+</ul></li>
+</ul></li>
+<li><strong>跨片段也不斷裂</strong>：遮罩放在獨立軌道上，就算把主影片分割成好幾段，遮罩一樣全程穩穩蓋住目標。</li>
+</ol>
+        <ul>
+<li><strong>【重點教學 B】動態指示標記（做教學／簡報解說超好用）</strong></li>
+</ul>
+        <figure class="guide-fig"><img src="assets/guide_callout.webp" alt="動態指示標記操作圖解" loading="lazy"><figcaption>動態指示標記操作圖解</figcaption></figure>
+        <ol>
+<li><strong>選擇標記形狀（上圖 ①）</strong>：切換到左上角 <strong>「標記」</strong> 分頁，點選 <strong>框線、圓圈、箭頭、打勾 ✓ 或打叉 ✕</strong>，標記就會立刻出現在目前播放指針的時間點。</li>
+<li><strong>直接在畫面上擺位與指向（上圖 ②）</strong>：
+<ul>
+<li><strong>框線／圓圈／打勾／打叉</strong>：直接拖曳移動位置、拉動四個角調整大小。</li>
+<li><strong>箭頭</strong>：畫面上會有<strong>黃點（箭頭尾端）</strong>與<strong>青點（箭頭尖端）</strong>，分別拖動這兩個點就能 360° 精準指向任何目標！</li>
+</ul></li>
+<li><strong>調整出現時間與長度（上圖 ③）</strong>：在下方 <strong>「標記軌」</strong> 直接左右拖曳整條標記，或拉動左右兩側邊緣決定要顯示幾秒。</li>
+<li><strong>美化外觀與進場動畫（上圖 ④）</strong>：在右側挑選醒目顏色（紅／青／黃／綠／白／橘）、<strong>進場動畫（無／彈出／淡入）</strong>、線條粗細與不透明度。</li>
+<li><strong>讓標記跟著畫面移動（上圖 ⑤，關鍵影格）</strong>：如果鏡頭移動或目標（例如走路的小企鵝）換位置了，只要把播放指針拉到下一個時間點，在畫面上把箭頭或框框拖到新位置（或點右側關鍵影格列的 <code>+</code> 新增記憶點），標記就會在影片播放時<strong>平滑跟著移動過去</strong>！若不再需要移動，點右側垃圾桶/清理圖示即可恢復靜態。</li>
+</ol>
+        <ul>
+<li><strong>【重點教學 C】局部放大聚焦運鏡（Focus Zoom）</strong>
+<ol>
+<li>把播放指針移到想特寫的時間點 → 點時間軸工具列的 <strong>「聚焦放大」</strong>。</li>
+<li>預覽畫面會出現一個<strong>青色框</strong>，直接拖動它並拉動四個角調整大小，決定要放大看哪一塊（例如軟體上的某個小按鈕）。</li>
+<li>播放或匯出時，畫面會自動平滑推進放大，結束時再平滑拉回原大小，而且字幕與標記文字依然維持原尺寸清晰不糊！</li>
+</ol></li>
+<li><strong>【重點教學 D】定格畫面＋聚光燈（暫停講解重點）</strong>
+<ol>
+<li>播到想停下來解說的瞬間 → 點時間軸工具列的 <strong>「插入定格」</strong>，程式會自動在該處剪開並插入一段 2 秒靜態定格畫面（後面原本的影片、音樂與字幕會自動往後順移，不會亂掉）。</li>
+<li>選取這個藍色 <strong>「定格」</strong> 片段，在右側打開 <strong>「聚光燈」</strong> 開關，可選 <strong>圓形</strong> 或 <strong>圓角矩形</strong>，周圍畫面會自動壓暗並柔邊羽化，只在畫布上拖拉框選要照亮的唯一重點！</li>
+</ol></li>
+</ul>
+        <figure class="guide-fig"><img src="assets/iSeeUview_Media_Studio_03.webp" alt="定格畫面與聚光燈實景" loading="lazy"><figcaption>定格畫面與聚光燈實景</figcaption></figure>
+        <h3 id="2.-極速合併">2. 極速合併</h3>
+        <p>如果您有好幾段同規格、同方向（例如同一台手機或行車紀錄器連續拍的影片），想快速接成一段長片、不加字幕或特效：</p>
+        <ul>
+<li><strong>怎麼用：</strong> 選取多段影片（或進來後再加入）→ <strong>工坊 → 極速合併</strong> → 點選開始，幾秒鐘就能無損接成一個完整 <code>.mp4</code>。</li>
+</ul>
+        <figure class="guide-fig"><img src="assets/guide_fast_merge.webp" alt="極速合併工作區" loading="lazy"><figcaption>極速合併工作區</figcaption></figure>
+        <h3 id="3.-影片裁切轉存-gif">3. 影片裁切／轉存 GIF</h3>
+        <p>只想剪掉影片前面多餘的幾秒、把檔案縮小，或是擷取 3～5 秒精彩瞬間做成聊天軟體動圖：</p>
+        <ul>
+<li><strong>怎麼用：</strong> 選取影片 → <strong>工坊 → 影片裁切 / 轉存 GIF</strong> → 拉動下方起點與終點滑桿 → 選擇輸出 MP4（可順便縮小成 1080p / 720p）或轉存成 <strong>GIF / 動態 WebP</strong>，最後選儲存位置即可。</li>
+</ul>
+        <figure class="guide-fig"><img src="assets/iSeeUview_trim_video.webp" alt="影片裁切與轉存 GIF" loading="lazy"><figcaption>影片裁切與轉存 GIF</figcaption></figure>
+        <h3 id="4.-擷取目前影格為照片">4. 擷取目前影格為照片</h3>
+        <ul>
+<li><strong>怎麼用：</strong> 在主畫面或預覽區播到喜歡的畫面 → <strong>工坊 → 擷取目前影格為照片</strong>（或點擊預覽區右上角的相機圖示），立刻存成高畫質照片，並自動繼承原本影片的拍攝時間與 GPS 地點！</li>
+</ul>
+        <h3 id="5.-地圖軌跡模式-3d-巡航動畫">5. 地圖軌跡模式 ＆ 3D 巡航動畫</h3>
+        <ul>
+<li><strong>地圖軌跡模式</strong>：點 <strong>工坊 → 地圖軌跡模式</strong>（可勾選「包含子資料夾」），所有帶地點座標的照片與影片會直接釘在地圖上；開啟旅行路線還能依拍攝時間自動播放足跡！</li>
+<li><strong>3D 巡航動畫</strong>：如果您有登山、單車、旅遊或空拍機留下的 <code>.gpx</code> / <code>.kml</code> / <code>.srt</code> 軌跡檔，點 <strong>工坊 → 3D巡航動畫</strong> → 匯入軌跡檔與沿途 GPS 照片 → 選擇橫式或直式（<code>16:9</code> / <code>9:16</code>）、衛星或地形地圖與配樂，一鍵產出立體飛越旅遊短片。</li>
+</ul>
+        <figure class="guide-fig"><img src="assets/iSeeUview_Map_Track_01.webp" alt="地圖與旅遊足跡" loading="lazy"><figcaption>地圖與旅遊足跡</figcaption></figure>
+        <figure class="guide-fig"><img src="assets/iSeeUview_Map_Track_02.webp" alt="3D 巡航動畫設定" loading="lazy"><figcaption>3D 巡航動畫設定</figcaption></figure>
+        <h3 id="6.-浮空儀表板-hud-編輯器">6. 浮空儀表板 HUD 編輯器</h3>
+        <p>空拍機（DJI 等）或運動攝影機拍的影片，如果同資料夾內有對應的 <code>.srt</code> 或 <code>.gpx</code> 紀錄檔：</p>
+        <ul>
+<li><strong>怎麼用：</strong> 選取該影片 → <strong>工坊 → 浮空儀表板 HUD 編輯器</strong> → 挑選喜歡的儀表板風格模板，<strong>直接在預覽畫面上拖曳</strong>時速表、高度計、迷你軌跡圖到喜歡的位置；如果還有另外用手機錄的現場收音 <code>.m4a</code>，也能一併合併匯出成新版影片！</li>
+</ul>
+        <figure class="guide-fig"><img src="assets/iSeeUview_HUD_01.webp" alt="浮空儀表板 HUD 編輯器" loading="lazy"><figcaption>浮空儀表板 HUD 編輯器</figcaption></figure>
+        <hr>
+        <h2 id="三工具選單功能修復壞檔隱私清理屬性與外部開啟">三、「工具」選單功能（修復壞檔、隱私清理、屬性與外部開啟）</h2>
+        <h3 id="1.-損壞檔案智慧修復">1. 損壞檔案智慧修復</h3>
+        <p>遇到複製中斷的動圖、開一半的破圖、打不開的 PDF、受損相機原始檔，或是播到一半卡住的影片，都可以交給它搶救（一律另存為 <code>_repaired</code> 新檔，絕不覆蓋原檔）：</p>
+        <ul>
+<li><strong>怎麼用：</strong>
+<ol>
+<li>選取損壞的檔案 → 點 <strong>工具 → 損壞檔案智慧修復</strong>（或檔案上按右鍵 → <strong>隱私與修復 → 損壞檔案智慧修復</strong>）。</li>
+<li>程式會於<strong>右下角背景卡片</strong>自動進行修復，期間您可以繼續瀏覽其他資料夾或看照片（為避免衝突，修復中的檔案會暫時鎖定不可剪下／更名／刪除）。</li>
+<li><strong>先體檢再搶救</strong>：若檔案完全是空的或已遭嚴重亂碼覆寫，會直接誠實告知無法復原，幫您省下等待時間；若只是副檔名被改錯（例如 WebP 被改成 <code>.jpg</code>），也會自動以正確格式救回。</li>
+<li><strong>斷電或沒索引的 MP4/MOV 影片深度救援</strong>：如果標準修復後仍顯示缺少播放索引，結果視窗會出現青色的 <strong>「選取同裝置正常樣片深度救援」</strong> 按鈕，只要挑選同一台手機或相機拍的另一支正常影片當作參考樣片，就能大幅提高搶救成功率！</li>
+</ol></li>
+</ul>
+        <h3 id="2.-清除-gps-座標資訊-清除所有-exif-拍攝資訊">2. 清除 GPS 座標資訊 ／ 清除所有 EXIF 拍攝資訊</h3>
+        <p>把照片傳到公開論壇或社群平台前，擔心把家裡精準座標或相機序號一起傳出去？</p>
+        <ul>
+<li><strong>怎麼用：</strong> 選取一張或多張照片 → <strong>工具 → 清除 GPS 座標資訊</strong>（只刪地點、保留拍攝日期與相機參數），或 <strong>清除所有 EXIF 拍攝資訊</strong>（所有拍攝細節全部清空）。</li>
+</ul>
+        <h3 id="3.-檔案屬性與詳細資訊">3. 檔案屬性與詳細資訊</h3>
+        <ul>
+<li><strong>怎麼用：</strong> 選取檔案 → <strong>工具 → 檔案屬性與詳細資訊</strong>，可檢視解析度、大小、編碼與相機拍攝參數；如果出國忘記調相機時區，也能直接在這裡批次前後校對拍攝時間。</li>
+</ul>
+        <figure class="guide-fig"><img src="assets/guide_exif_gps.webp" alt="檔案屬性、EXIF 與 GPS 資訊" loading="lazy"><figcaption>檔案屬性、EXIF 與 GPS 資訊</figcaption></figure>
+        <h3 id="4.-外部編輯播放">4. 外部編輯／播放</h3>
+        <ul>
+<li><strong>怎麼用：</strong> 遇到想交給 Photoshop、Lightroom 或 PotPlayer 等電腦裡原本裝的軟體做進階處理時，先在 <strong>設定 → 外部關聯程式管理</strong> 登記好軟體路徑，之後就能從 <strong>工具 → 外部編輯 / 播放</strong> 一鍵送過去開啟。</li>
+</ul>
+        <figure class="guide-fig"><img src="assets/guide_external_apps.webp" alt="外部關聯程式管理" loading="lazy"><figcaption>外部關聯程式管理</figcaption></figure>
+        <hr>
+        <h2 id="四實用快捷鍵與官方資源">四、實用快捷鍵與官方資源</h2>
+        <div class="table-wrap"><table><thead><tr><th>按鍵</th><th>功能</th></tr></thead><tbody><tr><td><code>左 / 右方向鍵</code> 或 <code>滑鼠雙擊</code></td><td>切換上／下一張、全螢幕看圖或播片</td></tr><tr><td><code>Ctrl + A</code> / <code>Esc</code></td><td>全選檔案 / 取消全選（或離開全螢幕）</td></tr><tr><td><code>F2</code> / <code>Del</code></td><td>重新命名 / 刪除選取檔案</td></tr><tr><td><code>Ctrl + C</code> / <code>Ctrl + X</code> / <code>Ctrl + V</code></td><td>複製 / 剪下 / 貼上（與 Windows 檔案總管互通）</td></tr><tr><td><code>F5</code></td><td>重新整理目前資料夾</td></tr></tbody></table></div>
+        <ul>
+<li><strong>產品介紹與漫畫導覽</strong>：<a href="https://wenfa43.github.io/iSeeUview/" target="_blank" rel="noopener">https://wenfa43.github.io/iSeeUview/</a></li>
+<li><strong>YouTube 操作教學頻道</strong>：<a href="https://www.youtube.com/channel/UCu2MW24186QJ841juuIqpUg" target="_blank" rel="noopener">https://www.youtube.com/channel/UCu2MW24186QJ841juuIqpUg</a></li>
+<li><strong>問題回報</strong>：若遇到任何異常，請由 <strong>說明 → 匯出系統執行與錯誤記錄</strong>，將診斷檔連同截圖寄至 <code>iamtwfjp@gmail.com</code>。</li>
+</ul>
+    </main>
+  </div>
+
+  <a class="btn back-top" href="#top">↑ 回頂部</a>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大檢視圖片">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.guide-fig img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lb.classList.remove('open');
+    });
+  </script>
+</body>
+</html>

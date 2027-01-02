@@ -10,6 +10,7 @@
   </p>
   <p>
     <a href="https://wenfa43.github.io/iSeeUview/"><strong>📖 進入完整介紹網頁與功能漫畫導覽 / Interactive Guide &amp; Comics</strong></a><br/>
+    <a href="https://wenfa43.github.io/iSeeUview/guide.html"><strong>📘 功能使用說明書 / User Guide</strong></a> ·
     <a href="https://github.com/wenfa43/iSeeUview/releases/latest"><strong>⬇️ 下載最新免安裝綠色版 (ZIP) / Download Latest Portable Beta</strong></a> ·
     <a href="https://www.youtube.com/channel/UCu2MW24186QJ841juuIqpUg"><strong>▶️ YouTube 操作影片 / YouTube Demos</strong></a> ·
     <a href="https://myservercloud.tw"><strong>🌐 官方網站 / Website (myservercloud.tw)</strong></a>
