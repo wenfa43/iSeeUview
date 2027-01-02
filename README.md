@@ -25,7 +25,7 @@
 
 ## 繁體中文
 
-### ✨ 功能亮點（`v1.1.0-beta.1`）
+### ✨ 功能亮點（`v1.1.0-beta.2`）
 
 * **極速多格式瀏覽**：支援 30+ 常見格式（JPG / PNG / WebP / HEIC / SVG / HDR / 相機 RAW / MP4 / MOV / MKV / MTS / MP3 / M4A / 加密 PDF / SRT / GPX / KML），免裝額外解碼器；並針對老舊 Intel / NVIDIA 顯卡優化縮圖紋理記憶體。
 * **獨立視窗多軌剪輯工坊（Media Studio）**：視訊軌支援連續縮圖膠片條、本機 Windows 字體挑選、A/B 無縫預載換段、氣氛濾鏡調色、9:16 模糊背景、`.srt` 字幕、背景配樂、GIF 動態浮水印與子母畫面（PiP）。
@@ -60,7 +60,7 @@
 
 ## English
 
-### ✨ Highlights (`v1.1.0-beta.1`)
+### ✨ Highlights (`v1.1.0-beta.2`)
 
 * **Fast Multi-Format Browsing**: Preview 30+ formats (JPG, PNG, WebP, HEIC, SVG, HDR, camera RAW, MP4, MOV, MKV, MTS, MP3, M4A, password-protected PDF, SRT, GPX, KML) with optimized thumbnail GPU memory for older Intel/NVIDIA drivers.
 * **Standalone Multi-Track Media Studio**: Continuous filmstrip thumbnails, local Windows font picker, A/B seamless pre-roll, mood color grading, 9:16 blurred background, `.srt` subtitles, music, animated GIF watermarks, and picture-in-picture (PiP).
